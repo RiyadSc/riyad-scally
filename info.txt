@@ -1,0 +1,716 @@
+# Riyad Scally — Personal Website Copy
+
+## Site Meta
+
+**Website Title:**
+Riyad Scally — Founder, Builder, Babson Student
+
+**SEO Description:**
+Riyad Scally is a Babson College student, founder of IronStamp, and AI-assisted full-stack builder focused on SaaS, business strategy, startup execution, and practical software products.
+
+---
+
+# Navigation
+
+**Home**
+**Projects**
+**Case Studies**
+**Writing**
+**Resume**
+**Contact**
+
+---
+
+# Home Page
+
+## Hero Section
+
+# Riyad Scally
+
+## Founder and AI-assisted full-stack builder at Babson College.
+
+I build practical SaaS products, compete in hackathons, and use AI-assisted development to turn business problems into working MVPs.
+
+**Buttons:**
+View Projects
+Contact Me
+
+---
+
+## Proof Bar
+
+Founder of IronStamp
+Babson College Student
+1st Place — Harvard x EasyA Hackathon
+3rd Place — HackBHCC25
+Consensus2025 Hackathon Competitor
+React / Next.js / AI Coding / Business Strategy
+
+---
+
+## Intro Section
+
+I’m focused on building software businesses from problem to MVP.
+
+My work sits at the intersection of business, product, AI, and execution. I care about practical problems: industries still using spreadsheets, teams still relying on memory, people wasting time on manual workflows, and markets where simple software can create real leverage.
+
+I do not just study entrepreneurship. I build, test, ship, and learn from the market.
+
+---
+
+## Featured Projects
+
+# Featured Projects
+
+## IronStamp
+
+**Compliance tracking SaaS for HVAC teams.**
+
+IronStamp helps HVAC businesses track employee certifications, licenses, expiration dates, and compliance documentation in one place. The product is built for teams that still rely on spreadsheets, manual reminders, and scattered files to manage critical certification deadlines.
+
+**What it does:**
+Tracks certifications and licenses
+Sends expiration reminders
+Stores compliance documents
+Generates inspection-ready reports
+Organizes employees, credentials, and deadlines
+
+**Status:** Active MVP
+**Role:** Founder / Product / Build / Strategy
+
+**Buttons:**
+View IronStamp
+Read Case Study
+
+---
+
+## ATLAS
+
+**Travel NFT and rewards product built at the Harvard x EasyA Hackathon.**
+
+ATLAS turns real-world travel activity into collectible digital proof. Users can claim location-based NFTs, earn rewards, and build a travel passport connected to places they have visited.
+
+The project won 1st place in the No-Code Track at the EasyA x Harvard Hackathon.
+
+**Status:** Hackathon Winner
+**Role:** Product / Strategy / No-Code Build
+
+**Buttons:**
+Read Case Study
+View Project
+
+---
+
+## Honors-to-Elite Transfer Fellowship Platform
+
+**A platform concept helping high-achieving community college students transfer to elite universities.**
+
+Built during HackBHCC25, this MVP was designed to help ambitious community college students access transfer guidance, essay support, deadlines, alumni mentorship, and structured resources.
+
+The project won 3rd place at HackBHCC25.
+
+**Status:** Hackathon Winner
+**Role:** Product / Strategy / Team Collaboration
+
+**Buttons:**
+Read Case Study
+View Project
+
+---
+
+## Consensus2025 Hackathon Build
+
+**Blockchain product built under hackathon conditions at Consensus2025.**
+
+At Consensus2025 in Toronto, I competed in a major blockchain hackathon and built a product involving wallet infrastructure, passkeys, and blockchain-based payments.
+
+The project was not selected as a winner, but it was a valuable execution test in a high-pressure environment with real technical constraints.
+
+**Status:** Hackathon Project
+**Role:** Founder / Product / Build
+
+**Buttons:**
+Read Notes
+View Project
+
+---
+
+## Other Experiments
+
+## FomoHouse
+
+Real-time voice rooms for traders organized by ticker, combining social audio with live market context.
+
+**Status:** Experiment / Working Product
+
+## Clocka AI
+
+AI productivity assistant concept focused on adaptive scheduling, accountability, and task execution.
+
+**Status:** Experiment / Concept
+
+---
+
+## About Preview
+
+# About Me
+
+I started in business early through e-commerce, copywriting, agency work, and startup experiments. Some projects worked. Some failed. Each one taught me a different part of the game: sales, positioning, product, distribution, and execution.
+
+Today, I focus on building practical software products using AI-assisted development, no-code tools, code, and fast validation loops.
+
+My goal is to become the kind of founder who can identify painful problems, build the first version, get it in front of users, and iterate until it works.
+
+**Button:**
+Read More
+
+---
+
+## Case Studies Preview
+
+# Case Studies
+
+## From Spreadsheet Pain to SaaS MVP
+
+How IronStamp started as a simple compliance-tracking problem and became a SaaS product for HVAC businesses.
+
+## Winning the Harvard x EasyA No-Code Track
+
+How ATLAS was built, positioned, and shipped under hackathon conditions.
+
+## Building for Community College Transfer Ambition
+
+How a hackathon MVP turned into a platform idea for helping ambitious transfer students access elite-school guidance.
+
+**Button:**
+View Case Studies
+
+---
+
+## Writing Preview
+
+# Field Notes
+
+I write about startups, AI-assisted building, product validation, business strategy, hackathons, and the process of turning ideas into working products.
+
+**Sample Topics:**
+What I learned building my first SaaS MVP
+Why small businesses still run on spreadsheets
+How AI changes what a solo founder can build
+Lessons from winning and losing hackathons
+Why distribution matters more than ideas
+Building under pressure with limited resources
+
+**Button:**
+Read Notes
+
+---
+
+## Final CTA
+
+# Building something practical?
+
+I’m interested in startups, SaaS, AI, product strategy, business operations, and ambitious early-stage projects.
+
+**Button:**
+Contact Me
+
+---
+
+# About Page
+
+# About Riyad Scally
+
+I’m Riyad Scally, a Babson College student, founder of IronStamp, and AI-assisted full-stack builder focused on SaaS, business strategy, and startup execution.
+
+I build products because I care about practical leverage. I’m interested in problems where software can remove friction, replace manual work, and help people operate with more clarity.
+
+My path has not been linear. I started with business experiments early: e-commerce, copywriting, agency work, and different startup ideas. Some made money. Some failed. But each one helped me understand another part of the founder skill stack.
+
+Sales taught me that nobody cares about an idea unless it solves a real problem.
+
+Failed projects taught me that execution matters more than motivation.
+
+Hackathons taught me how fast a product can move when the deadline is real.
+
+AI taught me that a solo founder can now build faster than ever before, but only if they can think clearly, prioritize correctly, and stay close to the market.
+
+Today, my focus is simple: build useful products, validate them with real users, and keep improving my ability to turn problems into companies.
+
+---
+
+## What I’m Focused On
+
+Practical SaaS products
+AI-assisted software development
+Startup validation
+Business strategy
+Product positioning
+Automation
+Overlooked industries
+Founder-led sales
+Hackathons and rapid prototyping
+
+---
+
+## What I Believe
+
+Good products start with painful problems.
+
+Speed matters, but direction matters more.
+
+Distribution is not optional.
+
+A working MVP teaches more than a perfect pitch deck.
+
+AI is leverage, not a replacement for judgment.
+
+The best founders are not just idea people. They are operators.
+
+---
+
+# Projects Page
+
+# Projects
+
+A collection of products, prototypes, hackathon builds, and startup experiments I have worked on.
+
+---
+
+## IronStamp
+
+**Compliance tracking SaaS for HVAC companies.**
+
+IronStamp helps HVAC teams track employee certifications, licenses, expiration dates, and compliance documentation. It is designed for businesses that still manage critical deadlines through spreadsheets, email threads, folders, and memory.
+
+The goal is simple: make certification tracking organized, searchable, and inspection-ready.
+
+### Problem
+
+Many small service businesses do not have a clean system for tracking employee credentials. Certifications expire. Documents get misplaced. Managers rely on manual reminders. Compliance becomes reactive instead of organized.
+
+### Solution
+
+IronStamp gives teams a central place to manage credentials, deadlines, and documentation.
+
+### Features
+
+Employee certification tracking
+Expiration-date monitoring
+Email and SMS reminders
+Document storage
+Searchable compliance vault
+PDF report generation
+Team and employee organization
+
+### My Role
+
+Founder
+Product strategy
+MVP build
+Market research
+Positioning
+Customer discovery
+
+### Status
+
+Active MVP
+
+---
+
+## ATLAS
+
+**Travel NFT and rewards platform.**
+
+ATLAS was built for the EasyA x Harvard Hackathon and won 1st place in the No-Code Track.
+
+The product turns real-world travel activity into digital proof. Users can collect location-based NFTs, build a travel passport, and earn rewards tied to physical places.
+
+### Problem
+
+Travel memories are fragmented across photos, social media, maps, and private notes. There is no simple way to turn places visited into portable digital proof, rewards, and identity.
+
+### Solution
+
+ATLAS lets users claim location-based travel NFTs and build a collectible map of where they have been.
+
+### My Role
+
+Product concept
+No-code build
+Strategy
+Pitch development
+Hackathon execution
+
+### Result
+
+1st Place — No-Code Track, Harvard x EasyA Hackathon
+
+---
+
+## Honors-to-Elite Transfer Fellowship Platform
+
+**A platform helping ambitious community college students transfer to elite universities.**
+
+This project was built at HackBHCC25 and won 3rd place.
+
+The idea was to create a structured platform for high-achieving community college students who want to transfer to elite institutions but lack the network, guidance, and resources available to students from more privileged backgrounds.
+
+### Problem
+
+Many talented community college students have strong potential but weak access to elite transfer guidance. They may not know how to position themselves, write strong essays, find mentors, organize deadlines, or build a compelling application story.
+
+### Solution
+
+A platform combining transfer resources, deadline tracking, mentorship, essay support, and structured guidance.
+
+### Features
+
+AI essay editor
+Deadline calendar
+Mentor directory
+Resource hub
+Advising/coaching booking
+Transfer application support
+
+### My Role
+
+Product strategy
+Pitch development
+Team collaboration
+User insight
+MVP concept
+
+### Result
+
+3rd Place — HackBHCC25
+
+---
+
+## Consensus2025 Hackathon Build
+
+**Blockchain product built at Consensus2025 in Toronto.**
+
+At Consensus2025, I competed in a blockchain hackathon and built under real deadline pressure. The project involved wallet infrastructure, passkeys, blockchain payments, and authentication logic.
+
+### Problem
+
+Blockchain applications often create friction for users through wallets, seed phrases, and confusing onboarding.
+
+### Direction
+
+The project explored ways to make blockchain access simpler through passkeys, wallet abstraction, and smoother payment flows.
+
+### My Role
+
+Product direction
+Build support
+Hackathon execution
+Technical learning
+Pitch preparation
+
+### Result
+
+Submitted at Consensus2025. Not selected as a winner, but valuable as a high-pressure technical and product learning experience.
+
+---
+
+## FomoHouse
+
+**Real-time voice rooms for traders.**
+
+FomoHouse is a social trading product concept built around ticker-based voice rooms. Traders can join rooms organized by stock, crypto, or market topic and discuss live market moves while viewing real-time context.
+
+### Core Idea
+
+Markets move fast. Traders already talk in Discords, group chats, and social feeds. FomoHouse organizes that behavior around live ticker-specific rooms.
+
+### Status
+
+Experiment / Working Product
+
+---
+
+## Clocka AI
+
+**AI productivity and accountability assistant.**
+
+Clocka AI is a productivity concept focused on adaptive scheduling, task prioritization, accountability, and real-time planning support.
+
+### Core Idea
+
+Most productivity tools are passive. Clocka is designed as an active assistant that helps users decide what to do next, adapt when plans change, and stay accountable throughout the day.
+
+### Status
+
+Concept / Experiment
+
+---
+
+# Case Studies Page
+
+# Case Studies
+
+Deeper breakdowns of selected projects, including the problem, insight, build process, result, and lessons learned.
+
+---
+
+## Case Study 1: IronStamp
+
+# From Spreadsheet Pain to SaaS MVP
+
+### Problem
+
+Small HVAC companies and service businesses often track employee certifications manually. That may work with a few employees, but it becomes risky as the team grows.
+
+Certifications expire. Licenses need renewal. Documents get lost. Reminders are handled manually. Compliance becomes stressful because the system is not centralized.
+
+### Insight
+
+The opportunity is not to build a complicated enterprise compliance platform.
+
+The opportunity is to build a simple, focused tool for teams that are still using spreadsheets and manual follow-up.
+
+Many small businesses do not need more software complexity. They need one clean system that makes deadlines visible and documents easy to find.
+
+### Build
+
+IronStamp was built as a SaaS product focused on certification tracking, expiration reminders, document storage, and report generation.
+
+The product is designed around practical workflows: add employees, upload credentials, track expiration dates, get reminders, and generate reports when needed.
+
+### Result
+
+IronStamp became my flagship SaaS project and a practical test of product positioning, market research, MVP development, and founder-led validation.
+
+### Lessons
+
+A painful boring problem is often better than an exciting vague idea.
+
+Small businesses care about clarity, reliability, and time saved.
+
+The hardest part is not building the dashboard. The hardest part is getting close enough to the customer to understand how they already handle the problem.
+
+---
+
+## Case Study 2: ATLAS
+
+# Winning the Harvard x EasyA No-Code Track
+
+### Problem
+
+Travel is emotionally meaningful, but the digital record of travel is scattered across apps and platforms. There is no simple way to turn places visited into collectible proof, identity, and rewards.
+
+### Insight
+
+A travel product becomes more interesting when it combines memory, status, proof, and incentives.
+
+People do not just want to visit places. They want to remember them, show them, and sometimes be rewarded for them.
+
+### Build
+
+ATLAS was built as a travel NFT and rewards product. Users could claim location-based NFTs, build a digital travel passport, and create a collectible map of places they had visited.
+
+### Result
+
+ATLAS won 1st place in the No-Code Track at the EasyA x Harvard Hackathon.
+
+### Lessons
+
+A strong hackathon project needs more than features. It needs a clear story.
+
+Judges need to understand the problem, the user, the product, and the potential within minutes.
+
+Speed matters, but narrative decides whether the product feels inevitable or forgettable.
+
+---
+
+## Case Study 3: Honors-to-Elite Transfer Fellowship Platform
+
+# Building for Ambitious Transfer Students
+
+### Problem
+
+Many high-achieving community college students have the talent to transfer to elite schools, but they do not always have access to elite transfer knowledge.
+
+The gap is not just academic. It is informational, strategic, and network-based.
+
+### Insight
+
+A transfer student does not only need motivation. They need structure: deadlines, essay help, mentors, examples, and a clear understanding of what elite schools actually evaluate.
+
+### Build
+
+The platform was designed to support students through coaching, essay review, deadline tracking, alumni mentorship, and curated transfer resources.
+
+### Result
+
+The project won 3rd place at HackBHCC25.
+
+### Lessons
+
+Good products often come from lived experience.
+
+When the user pain is personal, the insight is sharper.
+
+Education tools are strongest when they combine information, structure, and accountability.
+
+---
+
+# Writing Page
+
+# Field Notes
+
+Thoughts on startups, AI-assisted building, SaaS, product strategy, business, hackathons, and execution.
+
+I write to clarify what I am learning while building. These are not polished theories from the outside. They are notes from the process: building products, testing ideas, competing in hackathons, talking to users, and figuring out what actually matters.
+
+---
+
+## Suggested Posts
+
+### What I Learned Building My First SaaS MVP
+
+The first version of a SaaS product does not need to be impressive. It needs to expose whether the problem is real.
+
+### Why Small Businesses Still Run on Spreadsheets
+
+Spreadsheets are not always a sign of incompetence. Sometimes they are the fastest flexible system available. A SaaS product has to be clearly better, not just more modern.
+
+### AI Makes Solo Founders Faster, Not Automatically Better
+
+AI can help one person build more than before. But it does not replace judgment, taste, distribution, or customer understanding.
+
+### Hackathons Teach Speed, But Startups Require Persistence
+
+A hackathon rewards compressed execution. A startup rewards repeated execution after the excitement is gone.
+
+### Ideas Are Cheap. Distribution Is the Game.
+
+The market does not reward the person with the idea. It rewards the person who can get the product in front of the right people and keep improving it.
+
+---
+
+# Resume Page
+
+# Resume
+
+## Riyad Scally
+
+Founder, builder, and Babson College student focused on SaaS, AI-assisted development, business strategy, and startup execution.
+
+---
+
+## Education
+
+### Babson College
+
+Business / Entrepreneurship
+
+### Bunker Hill Community College
+
+Business Transfer
+
+Honors and involvement included Phi Theta Kappa, Dean’s List recognition, business club participation, presentations, and student-led workshops.
+
+---
+
+## Experience
+
+### Founder — IronStamp
+
+Built and launched a SaaS product for HVAC certification and compliance tracking.
+
+Responsibilities included product strategy, MVP development, positioning, customer discovery, pricing, website development, and go-to-market planning.
+
+### Hackathon Competitor / Builder
+
+Built multiple startup and software projects under deadline pressure, including ATLAS, the Honors-to-Elite Transfer Fellowship Platform, and a blockchain product at Consensus2025.
+
+### Business & Finance Club Involvement
+
+Led presentations and contributed to student business programming focused on entrepreneurship, startups, and practical business education.
+
+### Part-Time Work Experience
+
+Worked part-time while studying and building projects, developing discipline, reliability, communication skills, and operational resilience.
+
+---
+
+## Selected Achievements
+
+Founder of IronStamp
+1st Place — Harvard x EasyA Hackathon, No-Code Track
+3rd Place — HackBHCC25
+Consensus2025 Hackathon Competitor
+Phi Theta Kappa
+Dean’s List
+Built multiple SaaS and software MVPs using AI-assisted development
+
+---
+
+## Skills
+
+Product strategy
+SaaS development
+AI-assisted coding
+React
+Next.js
+Supabase
+Vercel
+No-code tools
+MVP development
+Business strategy
+Pitching
+Market research
+Founder-led validation
+Startup execution
+
+---
+
+# Contact Page
+
+# Contact
+
+Interested in startups, SaaS, AI, product strategy, business operations, or early-stage projects?
+
+Reach out.
+
+**Email:** [your email]
+**LinkedIn:** [your LinkedIn]
+**GitHub:** [your GitHub]
+**X / Twitter:** [your X profile]
+**IronStamp:** [ironstamp.app]
+
+---
+
+## Contact Form Copy
+
+**Name**
+Your name
+
+**Email**
+Your email
+
+**Message**
+Tell me what you’re working on or what you want to discuss.
+
+**Button:**
+Send Message
+
+---
+
+# Footer
+
+© Riyad Scally. Built by a founder who ships.
+
+Links:
+Home
+Projects
+Case Studies
+Writing
+Resume
+Contact
+LinkedIn
+GitHub
+IronStamp
