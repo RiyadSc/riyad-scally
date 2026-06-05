@@ -16,7 +16,7 @@ export default function NotesPage() {
       <PageHeader
         label="Field Notes"
         title="Notes from the process."
-        subtitle="Writing on SaaS, AI-assisted building, product validation, hackathons, business strategy, and execution — clarified while building, not theorized from the outside."
+        subtitle="Writing on SaaS, AI-assisted building, product validation, hackathons, business strategy, and execution, clarified while building, not theorized from the outside."
       />
 
       <section className="shell pb-28 md:pb-40">

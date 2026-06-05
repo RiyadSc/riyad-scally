@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const c = getCaseStudy(slug);
   if (!c) return {};
   return {
-    title: `${c.project} — Case Study`,
+    title: `${c.project} | Case Study`,
     description: c.subtitle,
   };
 }
@@ -67,6 +68,17 @@ export default async function CaseStudyPage({
             ))}
           </dl>
         </Reveal>
+        {study.links?.length ? (
+          <Reveal className="mt-8">
+            <div className="flex flex-wrap gap-6">
+              {study.links.map((link) => (
+                <ArrowLink key={link.href} href={link.href} external>
+                  {link.label}
+                </ArrowLink>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
       </section>
 
       {/* Main visual */}
@@ -93,6 +105,28 @@ export default async function CaseStudyPage({
       </section>
 
       <CaseStudyBody sections={study.sections} pullQuote={study.pullQuote} />
+
+      {study.eventPhoto ? (
+        <section className="shell pb-16 md:pb-24">
+          <Reveal>
+            <figure>
+              <div className="overflow-hidden rounded-[3px] border border-hairline bg-paper">
+                <Image
+                  src={study.eventPhoto.src}
+                  alt={study.eventPhoto.alt}
+                  width={study.eventPhoto.width}
+                  height={study.eventPhoto.height}
+                  className="block h-auto w-full"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 960px"
+                />
+              </div>
+              <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/60">
+                {study.eventPhoto.caption}
+              </figcaption>
+            </figure>
+          </Reveal>
+        </section>
+      ) : null}
 
       {/* Next case study */}
       <section className="border-t border-hairline">

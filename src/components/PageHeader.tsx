@@ -17,7 +17,7 @@ export function PageHeader({
     <header className="shell pb-12 pt-36 md:pb-20 md:pt-48">
       <Reveal>
         {label ? <Label bronze>{label}</Label> : null}
-        <h1 className="mt-5 max-w-[18ch] font-serif text-[clamp(2.75rem,7vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.035em] text-obsidian">
+        <h1 className="mt-5 max-w-[18ch] font-serif text-[clamp(2.75rem,7vw,5.5rem)] font-normal leading-[1.08] tracking-[-0.035em] text-obsidian">
           {title}
         </h1>
         {subtitle ? (

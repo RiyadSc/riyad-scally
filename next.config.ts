@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 import path from "path";
 
 /**
- * Next walks up the tree for lockfiles. A lockfile in a parent directory (e.g.
- * ~/package-lock.json) makes it treat that folder as the monorepo root, so dev
- * tooling watches enormous trees and can exhaust RAM. Pin all roots here.
+ * This project lives on ~/Desktop next to many other repos (each with its own
+ * package-lock.json). Without pinning the root, Next/Turbopack can treat Desktop
+ * as the workspace, watch sibling folders, and exhaust RAM on first load.
  */
 const projectRoot = path.resolve(__dirname);
 
@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
           "**/node_modules/**",
           "**/.git/**",
           "**/.next/**",
-          // Never watch sibling/parent folders when workspace root is mis-detected.
+          // Sibling repos on Desktop: glob strings only (webpack rejects functions).
           path.join(projectRoot, "..", "**"),
         ],
       };

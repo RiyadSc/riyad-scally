@@ -34,7 +34,7 @@ export default function Home() {
                 </p>
                 <p>
                   I do not just study entrepreneurship. I build, test, ship, and
-                  learn from the market — then iterate until the thing actually
+                  learn from the market, then iterate until the thing actually
                   works.
                 </p>
               </div>
@@ -47,7 +47,7 @@ export default function Home() {
       <section className="shell py-24 md:py-40">
         <Reveal>
           <SectionHead
-            label="Selected Work / 2024–2026"
+            label="Selected Work / 2024-2026"
             title="Products, prototypes, and proof of execution."
             lede="A focused archive of SaaS products, hackathon builds, and experiments developed through fast validation, AI-assisted development, and founder-led execution."
           />
@@ -89,7 +89,7 @@ export default function Home() {
                 <p>
                   Today I focus on building practical software products using
                   AI-assisted development, no-code tools, code, and fast
-                  validation loops — moving from a painful problem to a first
+                  validation loops, moving from a painful problem to a first
                   version that real users can react to.
                 </p>
               </div>

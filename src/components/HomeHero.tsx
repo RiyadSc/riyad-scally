@@ -15,20 +15,43 @@ function fade(delay: number) {
 
 export function HomeHero() {
   return (
-    <section className="relative flex min-h-[92svh] flex-col">
-      <div className="shell flex flex-1 flex-col justify-center pb-20 pt-36 md:pt-40">
+    <section className="relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-ivory">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 120% 85% at 100% 0%, color-mix(in oklab, var(--color-graphite) 16%, transparent), transparent 52%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse 110% 80% at 0% 100%, color-mix(in oklab, var(--color-graphite) 20%, transparent), transparent 58%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden dark:block"
+          style={{
+            background:
+              "radial-gradient(ellipse 100% 75% at 0% 100%, color-mix(in oklab, var(--color-bronze) 12%, transparent), transparent 55%)",
+          }}
+        />
+      </div>
+      <div className="relative z-10 shell flex flex-1 flex-col justify-center pb-20 pt-36 md:pt-40">
         <motion.div {...fade(0.1)}>
           <span className="label-mono text-bronze">
             Founder / Builder / Babson College
           </span>
         </motion.div>
 
-        <div className="mt-6 overflow-hidden md:mt-8">
+        <div className="mt-6 overflow-hidden pb-[0.2em] md:mt-8">
           <motion.h1
             initial={{ y: "115%" }}
             animate={{ y: 0 }}
             transition={{ duration: 0.95, ease: EASE, delay: 0.2 }}
-            className="font-serif text-[clamp(2.6rem,9vw,7.5rem)] font-normal leading-[0.95] tracking-[-0.04em] text-obsidian"
+            className="block font-serif text-[clamp(2.6rem,9vw,7.5rem)] font-normal leading-[1.08] tracking-[-0.04em] text-obsidian"
           >
             Riyad Scally
           </motion.h1>
@@ -57,23 +80,6 @@ export function HomeHero() {
         </motion.div>
       </div>
 
-      <motion.div
-        {...fade(0.9)}
-        className="shell flex items-center gap-4 pb-10"
-      >
-        <motion.span
-          aria-hidden
-          className="block w-px bg-bronze"
-          initial={{ height: 0 }}
-          animate={{ height: 28 }}
-          transition={{
-            duration: 0.7,
-            ease: EASE,
-            delay: 1,
-          }}
-        />
-        <span className="label-mono text-charcoal/70">Selected Work Below</span>
-      </motion.div>
     </section>
   );
 }

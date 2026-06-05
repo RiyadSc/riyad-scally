@@ -18,9 +18,9 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
-        label="Projects / 2024–2026"
+        label="Projects / 2024-2026"
         title="A working archive of what I build."
-        subtitle="Products, prototypes, hackathon builds, and startup experiments — developed through fast validation, AI-assisted development, and founder-led execution."
+        subtitle="Products, prototypes, hackathon builds, and startup experiments, developed through fast validation, AI-assisted development, and founder-led execution."
       />
 
       <section className="shell pb-24 md:pb-32">
@@ -40,7 +40,7 @@ export default function WorkPage() {
             Smaller bets and working concepts.
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 md:gap-8">
+        <div className="mt-12 space-y-6 md:mt-16 md:space-y-8">
           {experiments.map((project, i) => (
             <Reveal key={project.slug} delay={i * 0.05}>
               <ProjectCard project={project} />

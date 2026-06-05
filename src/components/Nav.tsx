@@ -9,9 +9,65 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { nav, site, contact, socials } from "@/lib/site";
+import { SocialLinks } from "@/components/SocialLinks";
+import { nav, site, contact } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+function SunIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden
+    >
+      <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" />
+    </svg>
+  );
+}
+
+function ThemeToggle({
+  theme,
+  onToggle,
+  className = "",
+}: {
+  theme: "light" | "dark";
+  onToggle: () => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline text-obsidian transition-colors duration-300 hover:border-bronze hover:text-bronze ${className}`}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-pressed={theme === "dark"}
+    >
+      {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
 
 export function Nav() {
   const pathname = usePathname();
@@ -53,7 +109,7 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-luxe ${
           scrolled
             ? "border-b border-hairline bg-ivory/80 backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
@@ -87,16 +143,8 @@ export function Nav() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="hidden rounded-full border border-hairline px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal transition-colors duration-300 hover:border-bronze hover:text-obsidian md:inline-flex"
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              aria-pressed={theme === "dark"}
-            >
-              {theme === "dark" ? "Light" : "Dark"}
-            </button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
             <button
               type="button"
@@ -144,34 +192,13 @@ export function Nav() {
               </ul>
             </div>
             <div className="border-t border-hairline px-6 py-7">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="mb-5 rounded-full border border-hairline px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal transition-colors duration-300 hover:border-bronze hover:text-obsidian"
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-                aria-pressed={theme === "dark"}
-              >
-                {theme === "dark" ? "Light Mode" : "Dark Mode"}
-              </button>
               <a
                 href={`mailto:${contact.email}`}
                 className="font-mono text-[13px] tracking-wide text-charcoal"
               >
                 {contact.email}
               </a>
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-[12px] uppercase tracking-[0.12em] text-charcoal"
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
+              <SocialLinks className="mt-4 flex items-center gap-3" />
             </div>
           </motion.div>
         ) : null}

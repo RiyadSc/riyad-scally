@@ -1,39 +1,59 @@
+import Image from "next/image";
+
 export function Portrait({
   caption,
   className,
   ratio = "aspect-[4/5]",
+  src,
+  alt = "Portrait",
 }: {
   caption?: string;
   className?: string;
   ratio?: string;
+  src?: string;
+  alt?: string;
 }) {
   return (
     <figure className={className}>
       <div
         className={`relative ${ratio} overflow-hidden rounded-[4px] border border-hairline`}
-        style={{
-          background:
-            "linear-gradient(155deg, #cfc8b8 0%, #b6afa0 48%, #8f897c 100%)",
-        }}
+        style={
+          src
+            ? undefined
+            : {
+                background:
+                  "linear-gradient(155deg, #cfc8b8 0%, #b6afa0 48%, #8f897c 100%)",
+              }
+        }
       >
-        {/* soft vignette */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 90% at 30% 20%, rgba(247,243,234,0.35), transparent 55%), radial-gradient(120% 120% at 80% 100%, rgba(17,17,17,0.28), transparent 60%)",
-          }}
-        />
-        {/* monogram */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span
-            className="font-serif text-[28vw] leading-none text-obsidian/10 md:text-[10rem]"
-            aria-hidden
-          >
-            RS
-          </span>
-        </div>
-        {/* grain on top of image only */}
+        {src ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority
+            className="object-cover object-[center_15%]"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+        ) : (
+          <>
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(120% 90% at 30% 20%, rgba(247,243,234,0.35), transparent 55%), radial-gradient(120% 120% at 80% 100%, rgba(17,17,17,0.28), transparent 60%)",
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span
+                className="font-serif text-[28vw] leading-none text-obsidian/10 md:text-[10rem]"
+                aria-hidden
+              >
+                RS
+              </span>
+            </div>
+          </>
+        )}
         <div
           className="absolute inset-0 opacity-[0.08] mix-blend-multiply"
           style={{

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { Portrait } from "@/components/Portrait";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { ButtonLink, Label, ArrowLink } from "@/components/ui";
+import { ButtonLink, Label } from "@/components/ui";
 import { principles } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Riyad Scally — founder of IronStamp and AI-assisted full-stack builder, focused on SaaS, business strategy, and startup execution.",
+    "Riyad Scally — entrepreneur and builder focused on AI, SaaS, and consumer health technology. Babson College student, 2x hackathon winner, building adaptive nutrition systems.",
 };
 
 const focus = [
@@ -21,6 +21,14 @@ const focus = [
   "Overlooked industries",
   "Founder-led sales",
   "Rapid prototyping",
+  "Adaptive systems",
+  "Systems of work",
+  "Machine learning",
+  "Consumer health",
+  "Biometrics",
+  "Data science",
+  "Data analysis",
+  "Data visualization",
 ];
 
 const narrative = [
@@ -36,7 +44,7 @@ const narrative = [
     label: "Building",
     heading: "Now I build for practical leverage.",
     body: [
-      "I build products because I care about practical leverage — problems where software can remove friction, replace manual work, and help people operate with more clarity.",
+      "I build products because I care about practical leverage: problems where software can remove friction, replace manual work, and help people operate with more clarity.",
       "Hackathons taught me how fast a product can move when the deadline is real. AI taught me that a solo founder can build faster than ever, but only with clear thinking, correct prioritization, and closeness to the market.",
     ],
   },
@@ -45,7 +53,7 @@ const narrative = [
     heading: "The goal is to be an operator, not an idea person.",
     body: [
       "Today my focus is simple: build useful products, validate them with real users, and keep improving my ability to turn problems into companies.",
-      "Good products start with painful problems. Speed matters, but direction matters more. Distribution is not optional. And the best founders are not just idea people — they are operators.",
+      "Good products start with painful problems. Speed matters, but direction matters more. Distribution is not optional. And the best founders are not just idea people; they are operators.",
     ],
   },
 ];
@@ -59,14 +67,18 @@ export default function AboutPage() {
           <div className="md:col-span-7">
             <Reveal>
               <Label bronze>About</Label>
-              <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,5rem)] font-normal leading-none tracking-[-0.035em] text-obsidian">
+              <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,5rem)] font-normal leading-[1.08] tracking-[-0.035em] text-obsidian">
                 I build practical software and learn through execution.
               </h1>
             </Reveal>
           </div>
           <div className="md:col-span-4 md:col-start-9">
             <Reveal delay={0.12}>
-              <Portrait caption="Riyad Scally / Founder, IronStamp" />
+              <Portrait
+                src="/Rs.png"
+                alt="Riyad Scally"
+                caption="Riyad Scally / Founder, Building adaptive nutrition systems"
+              />
             </Reveal>
           </div>
         </div>
@@ -76,9 +88,9 @@ export default function AboutPage() {
       <section className="shell pb-8 md:pb-12">
         <Reveal>
           <p className="max-w-[760px] text-[clamp(1.25rem,2.4vw,1.7rem)] font-serif leading-[1.3] tracking-[-0.01em] text-obsidian">
-            I&rsquo;m Riyad Scally, a Babson College student, founder of
-            IronStamp, and AI-assisted full-stack builder focused on SaaS,
-            business strategy, and startup execution.
+            Entrepreneur and builder focused on AI, SaaS, and consumer health.
+            Babson student building adaptive nutrition systems. 2x hackathon
+            winner and operator in Boston&rsquo;s startup ecosystem.
           </p>
         </Reveal>
       </section>
@@ -142,8 +154,15 @@ export default function AboutPage() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline md:mt-16 md:grid-cols-2">
-          {principles.map((p) => (
-            <div key={p.n} className="bg-paper p-7 md:p-10">
+          {principles.map((p, i) => (
+            <div
+              key={p.n}
+              className={`bg-paper p-7 md:p-10 ${
+                i === principles.length - 1 && principles.length % 2 !== 0
+                  ? "md:col-span-2"
+                  : ""
+              }`}
+            >
               <span className="font-mono text-[12px] tracking-widest text-bronze">
                 {p.n}
               </span>
@@ -193,7 +212,6 @@ export default function AboutPage() {
             </h2>
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <ButtonLink href="/work">View Selected Work</ButtonLink>
-              <ArrowLink href="/resume">See Resume</ArrowLink>
             </div>
           </Reveal>
         </div>

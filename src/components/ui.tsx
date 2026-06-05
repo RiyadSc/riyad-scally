@@ -56,8 +56,8 @@ export function ButtonLink({
     "group inline-flex items-center gap-3 rounded-[2px] px-5 py-3.5 text-[13px] font-medium tracking-[0.02em] transition-all duration-300 ease-luxe active:scale-[0.985] will-change-transform";
   const styles =
     variant === "primary"
-      ? "bg-graphite text-softivory hover:bg-graphite-soft hover:text-softivory hover:-translate-y-0.5 dark:bg-graphite-soft dark:text-softivory dark:hover:bg-graphite"
-      : "border border-graphite text-graphite hover:bg-graphite hover:text-softivory hover:-translate-y-0.5 dark:border-graphite-soft dark:text-softivory dark:hover:bg-graphite dark:hover:text-softivory";
+      ? "bg-graphite text-softivory hover:bg-graphite-soft hover:text-softivory hover:-translate-y-0.5 dark:bg-bronze dark:text-graphite dark:hover:bg-bronze-deep dark:hover:text-graphite"
+      : "border border-graphite text-graphite hover:bg-graphite hover:text-softivory hover:-translate-y-0.5 dark:border-bronze dark:bg-transparent dark:text-bronze dark:hover:border-bronze-deep dark:hover:bg-transparent dark:hover:text-bronze-deep";
 
   const inner = (
     <>

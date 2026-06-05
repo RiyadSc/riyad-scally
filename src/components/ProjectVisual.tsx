@@ -17,7 +17,15 @@ export function isScreenshotVisual(
   );
 }
 
-function ScreenshotVisual({ src, alt }: { src: string; alt: string }) {
+function ScreenshotVisual({
+  src,
+  alt,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
   const { width, height } = SCREENSHOT_DIMS[src as keyof typeof SCREENSHOT_DIMS];
 
   return (
@@ -27,12 +35,31 @@ function ScreenshotVisual({ src, alt }: { src: string; alt: string }) {
         alt={alt}
         width={width}
         height={height}
+        priority={priority}
         className="block h-auto w-full"
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
       />
     </div>
   );
 }
+
+const SCREENSHOTS: Record<
+  "ironstamp" | "atlas" | "transfer",
+  { src: string; alt: string }
+> = {
+  ironstamp: {
+    src: "/image.png",
+    alt: "IronStamp Compliance Radar dashboard",
+  },
+  atlas: {
+    src: "/ATLAS.png",
+    alt: "ATLAS travel passport landing page",
+  },
+  transfer: {
+    src: "/BHCC.png",
+    alt: "Honors-to-Elite Transfer Fellowship landing page",
+  },
+};
 
 function ConsensusVisual() {
   return (
@@ -110,9 +137,9 @@ function FomoHouseVisual() {
         ].map((r, i) => (
           <div
             key={r.t}
-            className="flex items-center justify-between rounded-[2px] border border-hairline bg-ivory/50 px-3 py-2.5"
+            className="flex items-center gap-2 rounded-[2px] border border-hairline bg-ivory/50 px-3 py-2.5"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2">
               <span className="font-mono text-[12px] font-medium text-obsidian">
                 {r.t}
               </span>
@@ -127,50 +154,10 @@ function FomoHouseVisual() {
                 ))}
               </span>
             </div>
-            <span className="hidden text-[11px] text-charcoal sm:block">{r.l}</span>
-            <span className="font-mono text-[10px] tracking-wide text-charcoal/60">
+            <span className="min-w-0 flex-1 truncate text-[11px] text-charcoal">{r.l}</span>
+            <span className="shrink-0 font-mono text-[10px] tracking-wide text-charcoal/60">
               {r.n}
             </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ClockaVisual() {
-  const blocks = [
-    { t: "09:00", l: "Deep work — IronStamp", w: "100%", accent: true },
-    { t: "11:30", l: "Customer calls", w: "70%", accent: false },
-    { t: "14:00", l: "Build / ship", w: "88%", accent: false },
-    { t: "16:30", l: "Review & plan", w: "52%", accent: false },
-  ];
-  return (
-    <div className="relative h-full w-full overflow-hidden rounded-[3px] border border-hairline bg-paper p-5">
-      <div className="flex items-baseline justify-between">
-        <span className="label-mono text-bronze">Today, adaptive</span>
-        <span className="font-mono text-[10px] tracking-wide text-charcoal/60">
-          re-planned 2m ago
-        </span>
-      </div>
-      <div className="mt-4 space-y-2.5">
-        {blocks.map((b) => (
-          <div key={b.t} className="flex items-center gap-3">
-            <span className="w-10 shrink-0 font-mono text-[10px] tracking-wide text-charcoal/60">
-              {b.t}
-            </span>
-            <div className="flex-1">
-              <div
-                className={`flex h-7 items-center rounded-[2px] px-2.5 text-[11px] ${
-                  b.accent
-                    ? "bg-obsidian text-ivory"
-                    : "border border-hairline bg-ivory/50 text-obsidian"
-                }`}
-                style={{ width: b.w }}
-              >
-                <span className="truncate">{b.l}</span>
-              </div>
-            </div>
           </div>
         ))}
       </div>
@@ -181,32 +168,24 @@ function ClockaVisual() {
 export function ProjectVisual({
   visual,
   className,
+  priority = false,
 }: {
   visual: VisualKey;
   className?: string;
+  priority?: boolean;
 }) {
-  const map: Record<VisualKey, React.ReactNode> = {
-    ironstamp: (
-      <ScreenshotVisual
-        src="/image.png"
-        alt="IronStamp Compliance Radar dashboard"
-      />
-    ),
-    atlas: (
-      <ScreenshotVisual
-        src="/ATLAS.png"
-        alt="ATLAS travel passport landing page"
-      />
-    ),
-    transfer: (
-      <ScreenshotVisual
-        src="/BHCC.png"
-        alt="Honors-to-Elite Transfer Fellowship landing page"
-      />
-    ),
+  if (isScreenshotVisual(visual)) {
+    const shot = SCREENSHOTS[visual];
+    return (
+      <div className={className}>
+        <ScreenshotVisual src={shot.src} alt={shot.alt} priority={priority} />
+      </div>
+    );
+  }
+
+  const map: Record<Exclude<VisualKey, "ironstamp" | "atlas" | "transfer">, React.ReactNode> = {
     consensus: <ConsensusVisual />,
     fomohouse: <FomoHouseVisual />,
-    clocka: <ClockaVisual />,
   };
   return <div className={className}>{map[visual]}</div>;
 }

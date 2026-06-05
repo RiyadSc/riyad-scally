@@ -12,16 +12,15 @@ export function ProjectCard({
 }) {
   const href = project.caseStudy
     ? `/case-studies/${project.caseStudy}`
-    : `/work#${project.slug}`;
+    : project.href ?? `/work#${project.slug}`;
+  const external = !project.caseStudy && !!project.href;
   const cta = project.caseStudy ? "View Case Study" : "View Project";
   const screenshot = isScreenshotVisual(project.visual);
 
-  return (
-    <Link
-      id={project.slug}
-      href={href}
-      className="group block scroll-mt-28 rounded-[4px] border border-hairline bg-paper p-7 transition-[transform,border-color] duration-300 ease-luxe hover:-translate-y-1 hover:border-bronze md:p-10 lg:p-12"
-    >
+  const cardClass =
+    "group block scroll-mt-28 rounded-[4px] border border-hairline bg-paper p-7 transition-[transform,border-color] duration-300 ease-luxe hover:-translate-y-1 hover:border-bronze md:p-10 lg:p-12";
+
+  const cardContent = (
       <div
         className={`grid items-center gap-9 md:gap-12 ${
           large ? "md:grid-cols-[0.85fr_1.15fr]" : "md:grid-cols-2"
@@ -68,7 +67,11 @@ export function ProjectCard({
 
         <div className="order-1 md:order-2">
           {screenshot ? (
-            <ProjectVisual visual={project.visual} className="block w-full" />
+            <ProjectVisual
+              visual={project.visual}
+              className="block w-full"
+              priority={large}
+            />
           ) : (
             <div className="relative aspect-4/3 overflow-hidden rounded-[4px] md:aspect-16/11">
               <ProjectVisual
@@ -79,6 +82,25 @@ export function ProjectCard({
           )}
         </div>
       </div>
+  );
+
+  if (external) {
+    return (
+      <a
+        id={project.slug}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        className={cardClass}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return (
+    <Link id={project.slug} href={href} className={cardClass}>
+      {cardContent}
     </Link>
   );
 }

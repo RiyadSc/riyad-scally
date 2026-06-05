@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+/* Class-based dark mode (html.dark), not prefers-color-scheme only */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
-   Royal Institutional — Design Tokens
+   Royal Institutional: Design Tokens
    ------------------------------------------------------------------ */
 @theme {
   --color-ivory: #f8fafc;
@@ -99,7 +102,7 @@
   text-transform: uppercase;
 }
 
-/* Page gutters — Swiss spacing scale */
+/* Page gutters: Swiss spacing scale */
 @utility shell {
   width: 100%;
   max-width: 1280px;
@@ -168,4 +171,14 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Infinite logo marquee */
+@theme {
+  --animate-marquee: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

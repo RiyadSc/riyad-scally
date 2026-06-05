@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { nav, site, socials, contact } from "@/lib/site";
+import { SocialLinks } from "@/components/SocialLinks";
+import { nav, site, contact } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -44,20 +45,7 @@ export function Footer() {
 
           <div>
             <div className="label-mono text-bronze">Elsewhere</div>
-            <ul className="mt-5 space-y-2.5">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-underline text-[14px] text-charcoal transition-colors hover:text-obsidian"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks className="mt-5 flex items-center gap-3" />
           </div>
         </div>
 

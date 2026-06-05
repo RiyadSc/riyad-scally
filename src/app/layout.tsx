@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.title,
-    template: "%s — Riyad Scally",
+    template: "%s | Riyad Scally",
   },
   description: site.description,
   openGraph: {

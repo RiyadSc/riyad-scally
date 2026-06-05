@@ -38,7 +38,7 @@ export function ContactForm() {
     if (Object.keys(found).length > 0) return;
 
     setStatus("submitting");
-    // No backend wired yet — simulate a send so the UX is complete.
+    // No backend wired yet: simulate a send so the UX is complete.
     await new Promise((r) => setTimeout(r, 900));
     setStatus("done");
   }
@@ -153,10 +153,10 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group inline-flex items-center gap-3 rounded-[2px] bg-graphite px-6 py-3.5 text-[13px] font-medium tracking-[0.02em] text-ivory transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-0.5 hover:bg-bronze hover:text-obsidian active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group inline-flex items-center gap-3 rounded-[2px] bg-graphite px-6 py-3.5 text-[13px] font-medium tracking-[0.02em] text-ivory transition-all duration-300 ease-luxe will-change-transform hover:-translate-y-0.5 hover:bg-bronze hover:text-obsidian active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-graphite dark:text-bronze dark:hover:bg-bronze dark:hover:text-graphite"
             >
               {status === "submitting" ? "Sending…" : "Send Message"}
-              <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+              <span className="inline-block transition-transform duration-300 ease-luxe group-hover:translate-x-1">
                 →
               </span>
             </button>

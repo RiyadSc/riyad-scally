@@ -11,7 +11,8 @@ export type Project = {
   role: string;
   result?: string;
   caseStudy?: string;
-  visual: "ironstamp" | "atlas" | "transfer" | "consensus" | "fomohouse" | "clocka";
+  href?: string;
+  visual: "ironstamp" | "atlas" | "transfer" | "consensus" | "fomohouse";
   featured: boolean;
 };
 
@@ -25,7 +26,7 @@ export const projects: Project[] = [
     description:
       "A focused platform for Massachusetts HVAC businesses to track certifications, license expirations, SMS and email reminders, document storage, and one-click PDF compliance reports.",
     tags: ["SaaS", "Compliance", "HVAC", "SMS", "Founder-Led"],
-    year: "2024–2026",
+    year: "2024-2026",
     category: "SaaS / Compliance",
     role: "Founder / Product / Build / Strategy",
     result: "Active MVP",
@@ -45,7 +46,7 @@ export const projects: Project[] = [
     year: "2025",
     category: "Web3 / Travel",
     role: "Product / Strategy / No-Code Build",
-    result: "1st Place — No-Code Track",
+    result: "1st Place, No-Code Track",
     caseStudy: "atlas",
     visual: "atlas",
     featured: true,
@@ -63,7 +64,7 @@ export const projects: Project[] = [
     year: "2025",
     category: "Education",
     role: "Product / Strategy / Team Collaboration",
-    result: "3rd Place — HackBHCC25",
+    result: "3rd Place, HackBHCC25",
     caseStudy: "transfer-fellowship",
     visual: "transfer",
     featured: true,
@@ -98,22 +99,8 @@ export const projects: Project[] = [
     year: "2025",
     category: "Consumer / Markets",
     role: "Founder / Product / Build",
+    href: "https://fomohouse.vercel.app/",
     visual: "fomohouse",
-    featured: false,
-  },
-  {
-    slug: "clocka-ai",
-    index: "06",
-    status: "Experiment / Concept",
-    title: "Clocka AI",
-    oneLiner: "An AI productivity assistant for adaptive scheduling and accountability.",
-    description:
-      "Most productivity tools are passive. Clocka is designed as an active assistant that decides what to do next, adapts when plans change, and keeps users accountable through the day.",
-    tags: ["AI", "Productivity", "Concept"],
-    year: "2025",
-    category: "AI / Productivity",
-    role: "Founder / Product / Concept",
-    visual: "clocka",
     featured: false,
   },
 ];
@@ -142,6 +129,14 @@ export type CaseStudy = {
   meta: { label: string; value: string }[];
   visual: Project["visual"];
   pullQuote: string;
+  links?: { label: string; href: string }[];
+  eventPhoto?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
   sections: CaseSection[];
 };
 
@@ -162,6 +157,12 @@ export const caseStudies: CaseStudy[] = [
       { label: "Role", value: "Founder" },
       { label: "Status", value: "Active MVP" },
       { label: "Focus", value: "Compliance Tracking" },
+    ],
+    links: [
+      {
+        label: "View Live Demo",
+        href: "https://www.ironstamp.app/",
+      },
     ],
     sections: [
       {
@@ -208,7 +209,7 @@ export const caseStudies: CaseStudy[] = [
         label: "06 / Lessons",
         heading: "Get close enough to understand the current system.",
         body: [
-          "Small businesses care about clarity, reliability, and time saved — not features.",
+          "Small businesses care about clarity, reliability, and time saved, not features.",
           "The hardest part is not building the dashboard. The hardest part is getting close enough to the customer to understand how they already handle the problem.",
         ],
       },
@@ -220,10 +221,31 @@ export const caseStudies: CaseStudy[] = [
     project: "ATLAS",
     title: "Winning the Harvard x EasyA No-Code Track.",
     subtitle:
-      "How ATLAS was built, positioned, and shipped under hackathon conditions — and won 1st place.",
+      "How ATLAS was built, positioned, and shipped under hackathon conditions, and won 1st place.",
     visual: "atlas",
     pullQuote:
       "Speed matters, but narrative decides whether a product feels inevitable or forgettable.",
+    links: [
+      {
+        label: "View Live Demo",
+        href: "https://atlas-world-legacy.vercel.app/",
+      },
+      {
+        label: "View Pitch Deck",
+        href: "https://canva.link/83q305rrmaaedua",
+      },
+      {
+        label: "EasyA on LinkedIn",
+        href: "https://www.linkedin.com/posts/microsoft-facebook-and-stripe-what-do-share-7322710068959879168-GpPU/",
+      },
+    ],
+    eventPhoto: {
+      src: "/EasyAharvard.jpeg",
+      alt: "Riyad Scally at the Harvard x EasyA hackathon beside the EasyA and Polkadot banner",
+      caption: "Harvard x EasyA / 1st Place, No-Code Track",
+      width: 1600,
+      height: 1200,
+    },
     meta: [
       { label: "Project", value: "ATLAS" },
       { label: "Category", value: "Web3 / Travel" },
@@ -292,6 +314,19 @@ export const caseStudies: CaseStudy[] = [
     visual: "transfer",
     pullQuote:
       "When the user pain is personal, the insight is sharper.",
+    links: [
+      {
+        label: "View Live Demo",
+        href: "https://bhcc-hackathon.vercel.app/",
+      },
+    ],
+    eventPhoto: {
+      src: "/BHCC25.jpeg",
+      alt: "Team presenting the Honors-to-Elite Transfer Fellowship at HackBHCC25",
+      caption: "HackBHCC25 / 3rd Place",
+      width: 1280,
+      height: 960,
+    },
     meta: [
       { label: "Project", value: "Transfer Fellowship" },
       { label: "Category", value: "Education" },
@@ -360,6 +395,19 @@ export const caseStudies: CaseStudy[] = [
     visual: "consensus",
     pullQuote:
       "Sometimes the win is not the perfect product. It is refusing to disappear when the work gets uncomfortable.",
+    links: [
+      {
+        label: "View Pitch Deck",
+        href: "https://canva.link/b0yejzjmolf8ssp",
+      },
+    ],
+    eventPhoto: {
+      src: "/Consensus.jpeg",
+      alt: "Riyad Scally at the Consensus EasyA Hackathon with teammate Mayank Kumar",
+      caption: "Consensus 2025 / Submitted Build",
+      width: 1280,
+      height: 960,
+    },
     meta: [
       { label: "Project", value: "Crona" },
       { label: "Category", value: "Blockchain / Payments" },
@@ -449,22 +497,50 @@ export const notes: Note[] = [
     category: "SaaS",
     title: "What I Learned Building My First SaaS MVP",
     dek: "The first version of a SaaS product does not need to be impressive. It needs to expose whether the problem is real.",
-    readingTime: "4 min read",
+    readingTime: "1 min read",
     body: [
       { type: "p", text: "The first version of a SaaS product does not need to be impressive. It needs to expose whether the problem is real." },
-      { type: "p", text: "When I started IronStamp, the temptation was to build everything: dashboards, integrations, automations, settings. The useful version was much smaller. It only had to make one painful thing — tracking certifications and their expirations — clearly easier than a spreadsheet." },
+      { type: "p", text: "When I started IronStamp, the temptation was to build everything: dashboards, integrations, automations, settings. The useful version was much smaller. It only had to make one painful thing, tracking certifications and their expirations, clearly easier than a spreadsheet." },
       { type: "quote", text: "An MVP is not a smaller product. It is a sharper question." },
       { type: "p", text: "Everything I added before talking to the customer was a guess. Everything I added after was a decision. The gap between those two modes is the whole game." },
-      { type: "p", text: "The MVP's job is to get you into that second mode as fast as possible — to turn assumptions into evidence so you can stop arguing with yourself and start responding to the market." },
+      { type: "p", text: "The MVP's job is to get you into that second mode as fast as possible: to turn assumptions into evidence so you can stop arguing with yourself and start responding to the market." },
+    ],
+  },
+  {
+    slug: "ai-solo-founders",
+    date: "Mar 2026",
+    category: "AI",
+    title: "AI Makes Solo Founders Faster, Not Automatically Better",
+    dek: "AI can help one person build more than before, but it does not replace judgment, taste, or distribution.",
+    readingTime: "1 min read",
+    body: [
+      { type: "p", text: "AI can help one person build far more than before. It does not replace judgment, taste, distribution, or customer understanding." },
+      { type: "p", text: "What AI compresses is the distance between an idea and a working version of it. What it does not compress is knowing which idea is worth working on, or who it is for." },
+      { type: "quote", text: "Leverage multiplies direction. It does not supply it." },
+      { type: "p", text: "Used well, AI is leverage on execution. Used poorly, it is a faster way to build the wrong thing with more confidence. The constraint has shifted from 'can I build it' to 'should I, and for whom'." },
+    ],
+  },
+  {
+    slug: "distribution",
+    date: "Mar 2026",
+    category: "Strategy",
+    title: "Ideas Are Cheap. Distribution Is the Game.",
+    dek: "The market does not reward the person with the idea. It rewards the person who can get the product in front of the right people.",
+    readingTime: "1 min read",
+    body: [
+      { type: "p", text: "The market does not reward the person with the idea. It rewards the person who can get the product in front of the right people and keep improving it." },
+      { type: "p", text: "Early on I overvalued ideas and undervalued reach. A mediocre product with a clear path to its users beats a beautiful product nobody can find." },
+      { type: "quote", text: "Distribution is not a phase that comes after the product. It is part of the product." },
+      { type: "p", text: "Now I treat distribution as a design constraint from day one: who is this for, where do they already gather, and how does this reach them without me explaining it in person every time?" },
     ],
   },
   {
     slug: "spreadsheets",
-    date: "Apr 2026",
+    date: "Jul 2025",
     category: "Product",
     title: "Why Small Businesses Still Run on Spreadsheets",
     dek: "A note on why manual systems survive, and what software has to do to replace them.",
-    readingTime: "5 min read",
+    readingTime: "1 min read",
     body: [
       { type: "p", text: "Spreadsheets are not always a sign of incompetence. Often they are the fastest flexible system available." },
       { type: "p", text: "A spreadsheet has no onboarding, no permissions to configure, no vendor to evaluate. It bends to whatever the business actually does, including the parts no software vendor anticipated." },
@@ -474,45 +550,17 @@ export const notes: Note[] = [
     ],
   },
   {
-    slug: "ai-solo-founders",
-    date: "Mar 2026",
-    category: "AI",
-    title: "AI Makes Solo Founders Faster, Not Automatically Better",
-    dek: "AI can help one person build more than before — but it does not replace judgment, taste, or distribution.",
-    readingTime: "4 min read",
-    body: [
-      { type: "p", text: "AI can help one person build far more than before. It does not replace judgment, taste, distribution, or customer understanding." },
-      { type: "p", text: "What AI compresses is the distance between an idea and a working version of it. What it does not compress is knowing which idea is worth working on, or who it is for." },
-      { type: "quote", text: "Leverage multiplies direction. It does not supply it." },
-      { type: "p", text: "Used well, AI is leverage on execution. Used poorly, it is a faster way to build the wrong thing with more confidence. The constraint has shifted from 'can I build it' to 'should I, and for whom'." },
-    ],
-  },
-  {
     slug: "hackathons-vs-startups",
-    date: "Feb 2026",
+    date: "Apr 2025",
     category: "Execution",
     title: "Hackathons Teach Speed, But Startups Require Persistence",
     dek: "A hackathon rewards compressed execution. A startup rewards repeated execution after the excitement is gone.",
-    readingTime: "3 min read",
+    readingTime: "1 min read",
     body: [
       { type: "p", text: "A hackathon rewards compressed execution. A startup rewards repeated execution after the excitement is gone." },
-      { type: "p", text: "Winning ATLAS taught me how much can be done in a weekend with a clear story and ruthless prioritization. Building IronStamp taught me what happens after the weekend ends — when there is no audience, no deadline, and no applause." },
+      { type: "p", text: "Winning ATLAS taught me how much can be done in a weekend with a clear story and ruthless prioritization. Building IronStamp taught me what happens after the weekend ends, when there is no audience, no deadline, and no applause." },
       { type: "quote", text: "Momentum from a deadline is borrowed. Momentum from a habit is owned." },
       { type: "p", text: "Both skills matter. The hackathon proves you can move. The startup proves you can keep moving when nobody is watching." },
-    ],
-  },
-  {
-    slug: "distribution",
-    date: "Jan 2026",
-    category: "Strategy",
-    title: "Ideas Are Cheap. Distribution Is the Game.",
-    dek: "The market does not reward the person with the idea. It rewards the person who can get the product in front of the right people.",
-    readingTime: "4 min read",
-    body: [
-      { type: "p", text: "The market does not reward the person with the idea. It rewards the person who can get the product in front of the right people and keep improving it." },
-      { type: "p", text: "Early on I overvalued ideas and undervalued reach. A mediocre product with a clear path to its users beats a beautiful product nobody can find." },
-      { type: "quote", text: "Distribution is not a phase that comes after the product. It is part of the product." },
-      { type: "p", text: "Now I treat distribution as a design constraint from day one: who is this for, where do they already gather, and how does this reach them without me explaining it in person every time?" },
     ],
   },
 ];
@@ -528,113 +576,6 @@ export function getAdjacentNotes(slug: string) {
     next: i >= 0 && i < notes.length - 1 ? notes[i + 1] : null,
   };
 }
-
-/* ------------------------------------------------------------------ */
-/* Resume                                                              */
-/* ------------------------------------------------------------------ */
-export type TimelineEntry = {
-  period: string;
-  title: string;
-  org: string;
-  description: string;
-};
-
-export const resume = {
-  education: [
-    {
-      period: "Current",
-      title: "Business / Entrepreneurship",
-      org: "Babson College",
-      description:
-        "Studying entrepreneurship with a focus on SaaS, startup execution, and business strategy.",
-    },
-    {
-      period: "Transfer",
-      title: "Business Transfer",
-      org: "Bunker Hill Community College",
-      description:
-        "Phi Theta Kappa and Dean's List recognition, with business club involvement, presentations, and student-led workshops.",
-    },
-  ] as TimelineEntry[],
-  founderWork: [
-    {
-      period: "2024 — Present",
-      title: "Founder — IronStamp",
-      org: "Compliance SaaS",
-      description:
-        "Built and launched a SaaS product for HVAC certification and compliance tracking. Owned product strategy, MVP development, positioning, customer discovery, pricing, website, and go-to-market.",
-    },
-    {
-      period: "2025",
-      title: "Hackathon Competitor / Builder",
-      org: "ATLAS · Transfer Fellowship · Consensus2025",
-      description:
-        "Built multiple startup and software projects under deadline pressure across no-code, education, Polkadot, Stellar, passkeys, and blockchain payments.",
-    },
-    {
-      period: "Ongoing",
-      title: "Business & Finance Club",
-      org: "Babson College",
-      description:
-        "Led presentations and contributed to student business programming focused on entrepreneurship and practical business education.",
-    },
-    {
-      period: "Ongoing",
-      title: "Part-Time Work Experience",
-      org: "Alongside studies",
-      description:
-        "Worked part-time while studying and building — developing discipline, reliability, communication, and operational resilience.",
-    },
-  ] as TimelineEntry[],
-  hackathons: [
-    {
-      period: "2025",
-      title: "1st Place — No-Code Track",
-      org: "Harvard x EasyA Hackathon",
-      description: "Built ATLAS, a travel NFT and rewards product.",
-    },
-    {
-      period: "2025",
-      title: "3rd Place",
-      org: "HackBHCC25",
-      description:
-        "Built the Honors-to-Elite Transfer Fellowship platform concept.",
-    },
-    {
-      period: "2025",
-      title: "Submitted Build — Crona",
-      org: "Consensus2025, Toronto",
-      description:
-        "Submitted a decentralized micro-subscription platform involving Stellar wallet infrastructure, passkeys, and pay-per-use content payments.",
-    },
-  ] as TimelineEntry[],
-  recognition: [
-    { title: "Founder of IronStamp", context: "Active compliance SaaS" },
-    { title: "1st Place — Harvard x EasyA", context: "No-Code Track" },
-    { title: "3rd Place — HackBHCC25", context: "Transfer Fellowship" },
-    { title: "Consensus2025 Submitted Build", context: "Crona / Stellar" },
-    { title: "Phi Theta Kappa", context: "Honor society" },
-    { title: "Dean's List", context: "Academic recognition" },
-  ],
-  skills: [
-    "Product strategy",
-    "SaaS development",
-    "AI-assisted coding",
-    "React",
-    "Next.js",
-    "Supabase",
-    "Vercel",
-    "Stellar",
-    "Passkeys",
-    "No-code tools",
-    "MVP development",
-    "Business strategy",
-    "Pitching",
-    "Market research",
-    "Founder-led validation",
-    "Startup execution",
-  ],
-};
 
 /* ------------------------------------------------------------------ */
 /* Operating Principles (About)                                        */
