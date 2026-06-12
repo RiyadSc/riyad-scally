@@ -1,160 +1,159 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AnimatedText } from "@/components/AnimatedText";
 import { Reveal } from "@/components/Reveal";
-import { ArrowLink, Label } from "@/components/ui";
 import { notes, getNote, getAdjacentNotes } from "@/lib/content";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return notes.map((n) => ({ slug: n.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const note = getNote(slug);
   if (!note) return {};
   return { title: note.title, description: note.dek };
 }
 
-export default async function NotePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function NotePage({ params }: Props) {
   const { slug } = await params;
   const note = getNote(slug);
   if (!note) notFound();
 
   const { prev, next } = getAdjacentNotes(slug);
 
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: note.title,
+    description: note.dek,
+    author: { "@type": "Person", name: "Riyad Scally" },
+    datePublished: note.date,
+  };
+
   return (
-    <article>
-      <header className="shell pb-12 pt-36 md:pb-16 md:pt-48">
-        <Reveal>
-          <div className="mx-auto max-w-[720px]">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Label bronze>{note.category}</Label>
-              <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-charcoal/60">
-                {note.date}
+    <div className="theme-paper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
+      <article className="shell pb-24 pt-32 md:pb-32 md:pt-44">
+        {/* Masthead */}
+        <header className="mx-auto max-w-[760px]">
+          <Reveal>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line-strong pb-5">
+              <span className="label-micro text-gold">
+                Field Note / {note.category}
               </span>
-              <span className="h-1 w-1 rounded-full bg-hairline" />
-              <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-charcoal/60">
-                {note.readingTime}
+              <span className="label-micro text-ivory-muted">
+                {note.date} — {note.readingTime}
               </span>
             </div>
-            <h1 className="mt-6 font-serif text-[clamp(2.25rem,5.5vw,4rem)] font-normal leading-[1.04] tracking-[-0.03em] text-obsidian">
-              {note.title}
-            </h1>
-            <p className="mt-6 font-serif text-[clamp(1.2rem,2.2vw,1.6rem)] italic leading-[1.3] text-charcoal">
+          </Reveal>
+
+          <AnimatedText
+            as="h1"
+            delay={0.12}
+            className="mt-10 font-display leading-[1.02] tracking-[-0.025em]"
+            lineClassName="text-[clamp(2.2rem,6vw,4.4rem)]"
+            lines={[<span key="t">{note.title}</span>]}
+          />
+
+          <Reveal delay={0.28}>
+            <p className="mt-7 font-display text-[clamp(1.2rem,2.2vw,1.55rem)] italic leading-[1.3] text-ivory-muted">
               {note.dek}
             </p>
-          </div>
-        </Reveal>
-      </header>
+          </Reveal>
+        </header>
 
-      <section className="shell pb-20 md:pb-28">
-        <div className="mx-auto max-w-[720px] border-t border-hairline pt-10 md:pt-12">
-          <Reveal>
-            <div className="space-y-7">
-              {note.body.map((block, i) => {
-                if (block.type === "quote") {
-                  return (
-                    <blockquote
-                      key={i}
-                      className="my-4 border-l-2 border-bronze py-2 pl-7 md:my-8 md:pl-9"
+        {/* Essay body */}
+        <Reveal delay={0.36}>
+          <div className="mx-auto mt-14 max-w-[680px] space-y-7">
+            {note.body.map((block, i) => {
+              if (block.type === "quote") {
+                return (
+                  <figure
+                    key={i}
+                    className="relative my-12 border-y border-line py-10"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute -top-5 left-0 font-display text-[5rem] leading-none text-gold/30"
                     >
-                      <p className="max-w-[24ch] font-serif text-[clamp(1.5rem,3vw,2.25rem)] italic leading-[1.16] tracking-[-0.02em] text-obsidian">
+                      “
+                    </span>
+                    <blockquote className="pl-9 md:pl-12">
+                      <p className="font-display text-[clamp(1.5rem,3vw,2.1rem)] italic leading-[1.18] tracking-[-0.01em]">
                         {block.text}
                       </p>
                     </blockquote>
-                  );
-                }
-                if (block.type === "h") {
-                  return (
-                    <h2
-                      key={i}
-                      className="pt-4 font-serif text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.12] tracking-[-0.01em] text-obsidian"
-                    >
-                      {block.text}
-                    </h2>
-                  );
-                }
+                  </figure>
+                );
+              }
+              if (block.type === "h") {
                 return (
-                  <p
+                  <h2
                     key={i}
-                    className="text-[18px] leading-[1.8] text-charcoal"
+                    className="pt-4 font-display text-[1.6rem] leading-[1.15] tracking-[-0.015em]"
                   >
                     {block.text}
-                  </p>
+                  </h2>
                 );
-              })}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Prev / Next + Contact */}
-      <section className="border-t border-hairline">
-        <div className="shell py-14 md:py-20">
-          <div className="mx-auto max-w-[720px]">
-            <div className="grid gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline sm:grid-cols-2">
-              <NoteNav
-                note={prev}
-                direction="Previous"
-                fallbackHref="/notes"
-                fallbackLabel="All Notes"
-              />
-              <NoteNav
-                note={next}
-                direction="Next"
-                fallbackHref="/contact"
-                fallbackLabel="Contact"
-                align="right"
-              />
-            </div>
-            <div className="mt-10 flex items-center justify-between">
-              <ArrowLink href="/notes">All Notes</ArrowLink>
-              <ArrowLink href="/contact">Contact</ArrowLink>
-            </div>
+              }
+              return (
+                <p key={i} className="text-[1.05rem] leading-[1.78] text-ivory-muted first:first-letter:float-left first:first-letter:mr-3 first:first-letter:font-display first:first-letter:text-[3.4em] first:first-letter:leading-[0.82]">
+                  {block.text}
+                </p>
+              );
+            })}
           </div>
-        </div>
-      </section>
-    </article>
-  );
-}
+        </Reveal>
 
-function NoteNav({
-  note,
-  direction,
-  fallbackHref,
-  fallbackLabel,
-  align = "left",
-}: {
-  note: { slug: string; title: string } | null;
-  direction: "Previous" | "Next";
-  fallbackHref: string;
-  fallbackLabel: string;
-  align?: "left" | "right";
-}) {
-  const href = note ? `/notes/${note.slug}` : fallbackHref;
-  const title = note ? note.title : fallbackLabel;
-  return (
-    <Link
-      href={href}
-      className={`group bg-paper p-7 transition-colors duration-300 hover:bg-ivory md:p-9 ${
-        align === "right" ? "sm:text-right" : ""
-      }`}
-    >
-      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze">
-        {direction}
-      </span>
-      <h3 className="mt-3 font-serif text-[clamp(1.3rem,2.2vw,1.7rem)] leading-[1.12] tracking-[-0.01em] text-obsidian">
-        {title}
-      </h3>
-    </Link>
+        {/* Signature */}
+        <Reveal>
+          <div className="mx-auto mt-16 max-w-[680px] border-t border-line pt-8">
+            <p className="font-display text-[1.5rem] italic tracking-[-0.01em]">
+              Riyad Scally
+            </p>
+            <p className="label-micro mt-2 text-ivory-muted">
+              Founder / Builder / Babson College
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Prev / next */}
+        <Reveal>
+          <nav
+            aria-label="More notes"
+            className="mx-auto mt-20 grid max-w-[760px] gap-6 border-t border-line-strong pt-10 sm:grid-cols-2"
+          >
+            {prev ? (
+              <Link href={`/notes/${prev.slug}`} className="group block min-h-[44px]">
+                <span className="label-micro text-ivory-muted">← Previous</span>
+                <span className="mt-2 block font-display text-[1.25rem] leading-[1.15] tracking-[-0.01em] transition-colors duration-400 group-hover:text-gold">
+                  {prev.title}
+                </span>
+              </Link>
+            ) : (
+              <span aria-hidden />
+            )}
+            {next ? (
+              <Link
+                href={`/notes/${next.slug}`}
+                className="group block min-h-[44px] sm:text-right"
+              >
+                <span className="label-micro text-ivory-muted">Next →</span>
+                <span className="mt-2 block font-display text-[1.25rem] leading-[1.15] tracking-[-0.01em] transition-colors duration-400 group-hover:text-gold">
+                  {next.title}
+                </span>
+              </Link>
+            ) : null}
+          </nav>
+        </Reveal>
+      </article>
+    </div>
   );
 }

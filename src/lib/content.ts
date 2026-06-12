@@ -1,106 +1,147 @@
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: string;
-  index: string;
+  number: string;
   status: string;
   title: string;
+  /** Short display title for dense index rows. */
+  shortTitle: string;
   oneLiner: string;
   description: string;
   tags: string[];
   year: string;
+  /** Index-table field column, e.g. "SAAS + COMPLIANCE". */
+  field: string;
   category: string;
   role: string;
-  result?: string;
+  result: string;
   caseStudy?: string;
   href?: string;
-  visual: "ironstamp" | "atlas" | "transfer" | "consensus" | "fomohouse";
+  image?: ProjectImage;
   featured: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: "ironstamp",
-    index: "01",
+    number: "01",
     status: "Active MVP",
     title: "IronStamp",
+    shortTitle: "IronStamp",
     oneLiner: "Inspection-ready compliance tracking for HVAC teams.",
     description:
       "A focused platform for Massachusetts HVAC businesses to track certifications, license expirations, SMS and email reminders, document storage, and one-click PDF compliance reports.",
     tags: ["SaaS", "Compliance", "HVAC", "SMS", "Founder-Led"],
-    year: "2024-2026",
+    year: "2026",
+    field: "SaaS + Compliance",
     category: "SaaS / Compliance",
     role: "Founder / Product / Build / Strategy",
-    result: "Active MVP",
+    result: "HVAC compliance tracking",
     caseStudy: "ironstamp",
-    visual: "ironstamp",
+    image: {
+      src: "/image.png",
+      alt: "IronStamp compliance dashboard showing certification alerts and expiring licenses",
+      width: 2880,
+      height: 1366,
+    },
     featured: true,
   },
   {
     slug: "atlas",
-    index: "02",
-    status: "Hackathon Winner",
+    number: "02",
+    status: "1st Place",
     title: "ATLAS",
+    shortTitle: "ATLAS",
     oneLiner: "A Polkadot travel passport for verifiable memories.",
     description:
       "A location-verified travel product that turns real-world check-ins into collectible NFT passport stamps, overlooked destinations, and on-chain proof of exploration. Won 1st place in the No-Code Track at Harvard x EasyA.",
     tags: ["Hackathon", "No-Code", "Polkadot", "Travel", "1st Place"],
-    year: "2025",
+    year: "2024",
+    field: "Web3 + Travel",
     category: "Web3 / Travel",
     role: "Product / Strategy / No-Code Build",
-    result: "1st Place, No-Code Track",
+    result: "Harvard x EasyA",
     caseStudy: "atlas",
-    visual: "atlas",
+    image: {
+      src: "/ATLAS.png",
+      alt: "ATLAS landing page — Travel the World, Mint Your Story, powered by Polkadot",
+      width: 2880,
+      height: 1344,
+    },
     featured: true,
   },
   {
     slug: "transfer-fellowship",
-    index: "03",
-    status: "Hackathon Winner",
+    number: "03",
+    status: "3rd Place",
     title: "Honors-to-Elite Transfer Fellowship",
+    shortTitle: "Transfer Fellowship",
     oneLiner:
       "A platform helping ambitious community college students transfer to elite universities.",
     description:
       "Built at HackBHCC25, the MVP combined elite transfer resources, essay strategy, application timelines, alumni mentorship, and structured guidance for high-achieving BHCC students. Won 3rd place.",
     tags: ["Education", "Transfer", "Resources", "Mentorship", "3rd Place"],
     year: "2025",
+    field: "Education",
     category: "Education",
     role: "Product / Strategy / Team Collaboration",
-    result: "3rd Place, HackBHCC25",
+    result: "HackBHCC25",
     caseStudy: "transfer-fellowship",
-    visual: "transfer",
+    image: {
+      src: "/BHCC.png",
+      alt: "Honors-to-Elite Transfer Fellowship landing page — From Bunker Hill to the Ivy League",
+      width: 2820,
+      height: 1346,
+    },
     featured: true,
   },
   {
     slug: "consensus2025",
-    index: "04",
+    number: "04",
     status: "Submitted Build",
     title: "Crona",
+    shortTitle: "Crona",
     oneLiner:
       "A Stellar micro-subscription product for pay-per-use premium content.",
     description:
       "Submitted at the Consensus 2025 Hackathon: a decentralized micro-subscription platform for unlocking articles, videos, and courses on demand from as little as $0.05, with passkey wallet creation and Stellar SDK work pushed through under extreme deadline pressure.",
     tags: ["Stellar", "Passkeys", "Payments", "Hackathon"],
     year: "2025",
+    field: "Blockchain + Payments",
     category: "Blockchain / Payments",
     role: "Founder / Product / Solo Build",
-    result: "Submitted at Consensus2025, Toronto",
+    result: "Consensus 2025",
     caseStudy: "consensus2025",
-    visual: "consensus",
+    image: {
+      src: "/Consensus.jpeg",
+      alt: "Riyad Scally at the Consensus 2025 EasyA Hackathon in Toronto",
+      width: 1280,
+      height: 960,
+    },
     featured: true,
   },
   {
     slug: "fomohouse",
-    index: "05",
-    status: "Experiment / Working Product",
+    number: "05",
+    status: "Experiment",
     title: "FomoHouse",
+    shortTitle: "FomoHouse",
     oneLiner: "Real-time voice rooms for traders, organized by ticker.",
     description:
       "A trading voice chat experiment where traders can jump into live rooms organized by stock, crypto, or market topic and talk through real-time moves with shared context.",
     tags: ["Social", "Voice", "Markets", "Experiment"],
     year: "2025",
+    field: "Social + Markets",
     category: "Consumer / Markets",
     role: "Founder / Product / Build",
+    result: "Live voice rooms",
     href: "https://fomohouse.vercel.app/",
-    visual: "fomohouse",
     featured: false,
   },
 ];
@@ -110,6 +151,64 @@ export const featuredProjects = projects.filter((p) => p.featured);
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
+
+/* ------------------------------------------------------------------ */
+/* Hackathon / Shipping Archive                                        */
+/* ------------------------------------------------------------------ */
+export type ArchiveEntry = {
+  year: string;
+  project: string;
+  line: string;
+  result: string;
+  event: string;
+  caseStudy: string;
+  image: ProjectImage;
+};
+
+export const archive: ArchiveEntry[] = [
+  {
+    year: "2024",
+    project: "ATLAS",
+    line: "A Polkadot travel passport for verifiable memories.",
+    result: "1st Place",
+    event: "Harvard x EasyA",
+    caseStudy: "atlas",
+    image: {
+      src: "/EasyAharvard.jpeg",
+      alt: "Riyad Scally at the Harvard x EasyA hackathon beside the EasyA and Polkadot banner",
+      width: 1600,
+      height: 1200,
+    },
+  },
+  {
+    year: "2025",
+    project: "Transfer Fellowship",
+    line: "Elite transfer resources, essay strategy, timelines, and mentorship.",
+    result: "3rd Place",
+    event: "HackBHCC25",
+    caseStudy: "transfer-fellowship",
+    image: {
+      src: "/BHCC25.jpeg",
+      alt: "Team presenting the Honors-to-Elite Transfer Fellowship at HackBHCC25",
+      width: 1280,
+      height: 960,
+    },
+  },
+  {
+    year: "2025",
+    project: "Crona",
+    line: "Micro-access for premium content using Stellar payments.",
+    result: "Submitted Build",
+    event: "Consensus 2025",
+    caseStudy: "consensus2025",
+    image: {
+      src: "/Consensus.jpeg",
+      alt: "Riyad Scally at the Consensus 2025 EasyA Hackathon with teammate Mayank Kumar",
+      width: 1280,
+      height: 960,
+    },
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Case Studies                                                        */
@@ -127,16 +226,10 @@ export type CaseStudy = {
   title: string;
   subtitle: string;
   meta: { label: string; value: string }[];
-  visual: Project["visual"];
+  hero?: ProjectImage;
   pullQuote: string;
   links?: { label: string; href: string }[];
-  eventPhoto?: {
-    src: string;
-    alt: string;
-    caption: string;
-    width: number;
-    height: number;
-  };
+  eventPhoto?: ProjectImage & { caption: string };
   sections: CaseSection[];
 };
 
@@ -148,7 +241,12 @@ export const caseStudies: CaseStudy[] = [
     title: "From spreadsheet pain to SaaS MVP.",
     subtitle:
       "How IronStamp turned certification tracking into a focused compliance product for HVAC teams.",
-    visual: "ironstamp",
+    hero: {
+      src: "/image.png",
+      alt: "IronStamp compliance dashboard showing certification alerts and expiring licenses",
+      width: 2880,
+      height: 1366,
+    },
     pullQuote:
       "A painful, boring problem is often better than an exciting, vague idea.",
     meta: [
@@ -166,7 +264,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     sections: [
       {
-        label: "01 / Problem",
+        label: "Problem",
         heading: "The process was manual, fragile, and easy to forget.",
         body: [
           "Small HVAC companies and service businesses often track employee certifications by hand. That works with a few employees, but it becomes risky as the team grows.",
@@ -174,7 +272,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "02 / Insight",
+        label: "Insight",
         heading: "The opportunity was focus, not feature count.",
         body: [
           "The opening was not to build a complicated enterprise compliance platform. It was to build a simple, focused tool for teams still using spreadsheets and manual follow-up.",
@@ -182,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "03 / Product",
+        label: "Product",
         heading: "One place for credentials, deadlines, and documentation.",
         body: [
           "IronStamp gives teams a central place to manage credentials, expiration dates, reminders, and compliance documentation.",
@@ -190,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "04 / Build",
+        label: "Build",
         heading: "Built lean, around the real workflow.",
         body: [
           "IronStamp was built as a SaaS product focused on certification tracking, expiration reminders, document storage, and report generation using AI-assisted development and fast validation loops.",
@@ -198,7 +296,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "05 / Result",
+        label: "Result",
         heading: "A flagship product and a real test of positioning.",
         body: [
           "IronStamp became my flagship SaaS project and a practical test of product positioning, market research, MVP development, and founder-led validation.",
@@ -206,7 +304,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "06 / Lessons",
+        label: "Lessons",
         heading: "Get close enough to understand the current system.",
         body: [
           "Small businesses care about clarity, reliability, and time saved, not features.",
@@ -222,7 +320,12 @@ export const caseStudies: CaseStudy[] = [
     title: "Winning the Harvard x EasyA No-Code Track.",
     subtitle:
       "How ATLAS was built, positioned, and shipped under hackathon conditions, and won 1st place.",
-    visual: "atlas",
+    hero: {
+      src: "/ATLAS.png",
+      alt: "ATLAS landing page — Travel the World, Mint Your Story, powered by Polkadot",
+      width: 2880,
+      height: 1344,
+    },
     pullQuote:
       "Speed matters, but narrative decides whether a product feels inevitable or forgettable.",
     links: [
@@ -255,7 +358,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     sections: [
       {
-        label: "01 / Problem",
+        label: "Problem",
         heading: "Travel is meaningful, but its record is scattered.",
         body: [
           "Travel is emotionally meaningful, but the digital record of it is fragmented across photos, social media, maps, and private notes.",
@@ -263,7 +366,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "02 / Insight",
+        label: "Insight",
         heading: "Memory, status, proof, and incentives together.",
         body: [
           "A travel product becomes far more interesting when it combines memory, status, proof, and incentives in one place.",
@@ -271,7 +374,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "03 / Product",
+        label: "Product",
         heading: "A collectible map of where you have been.",
         body: [
           "ATLAS was built as a travel NFT and rewards product powered by Polkadot. Users could claim GPS-verified NFTs, build a digital travel passport, and create a collectible map of the places they had visited.",
@@ -279,7 +382,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "04 / Build",
+        label: "Build",
         heading: "Shipped no-code, under hackathon time.",
         body: [
           "The product was built in the No-Code Track, which meant the entire concept had to be assembled, demoed, and pitched in a compressed window.",
@@ -287,7 +390,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "05 / Result",
+        label: "Result",
         heading: "1st place, No-Code Track.",
         body: [
           "ATLAS won 1st place in the No-Code Track at the Harvard x EasyA Hackathon.",
@@ -295,7 +398,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "06 / Lessons",
+        label: "Lessons",
         heading: "A strong project needs a story, not just features.",
         body: [
           "Judges need to understand the problem, the user, the product, and the potential within minutes.",
@@ -311,9 +414,13 @@ export const caseStudies: CaseStudy[] = [
     title: "Building for ambitious transfer students.",
     subtitle:
       "How a hackathon MVP became a platform idea for helping community college students reach elite schools.",
-    visual: "transfer",
-    pullQuote:
-      "When the user pain is personal, the insight is sharper.",
+    hero: {
+      src: "/BHCC.png",
+      alt: "Honors-to-Elite Transfer Fellowship landing page — From Bunker Hill to the Ivy League",
+      width: 2820,
+      height: 1346,
+    },
+    pullQuote: "When the user pain is personal, the insight is sharper.",
     links: [
       {
         label: "View Live Demo",
@@ -336,7 +443,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     sections: [
       {
-        label: "01 / Problem",
+        label: "Problem",
         heading: "Talent without access to elite transfer knowledge.",
         body: [
           "Many high-achieving community college students have the talent to transfer to elite schools, but they do not always have access to elite transfer knowledge.",
@@ -344,7 +451,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "02 / Insight",
+        label: "Insight",
         heading: "Motivation is not enough. Students need structure.",
         body: [
           "A transfer student does not only need motivation. They need structure: deadlines, essay help, mentors, examples, and a clear understanding of what elite schools actually evaluate.",
@@ -352,7 +459,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "03 / Product",
+        label: "Product",
         heading: "Coaching, essays, deadlines, and mentorship in one place.",
         body: [
           "The platform was designed to support students through transfer resources, essay guidance, application timelines, an alumni mentor directory, curated playbooks, and advising.",
@@ -360,7 +467,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "04 / Build",
+        label: "Build",
         heading: "Designed and pitched in a team, under time.",
         body: [
           "The MVP concept was built collaboratively at HackBHCC25, combining product strategy, user insight, and a focused pitch.",
@@ -368,7 +475,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "05 / Result",
+        label: "Result",
         heading: "3rd place at HackBHCC25.",
         body: [
           "The project won 3rd place at HackBHCC25.",
@@ -376,7 +483,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "06 / Lessons",
+        label: "Lessons",
         heading: "Good products often come from lived experience.",
         body: [
           "When the user pain is personal, the insight is sharper and the product decisions are faster.",
@@ -392,7 +499,6 @@ export const caseStudies: CaseStudy[] = [
     title: "Shipping a Stellar build when the plan fell apart.",
     subtitle:
       "How Crona became a test of grit, passkeys, wallet creation, Stellar SDK debugging, and finishing the submission anyway.",
-    visual: "consensus",
     pullQuote:
       "Sometimes the win is not the perfect product. It is refusing to disappear when the work gets uncomfortable.",
     links: [
@@ -417,7 +523,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     sections: [
       {
-        label: "01 / Problem",
+        label: "Problem",
         heading: "Subscription fatigue makes premium content feel rigid.",
         body: [
           "Crona was designed around a simple problem: people want individual articles, videos, and courses without being forced into another monthly or annual subscription.",
@@ -425,7 +531,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "02 / Product",
+        label: "Product",
         heading: "Micro-subscriptions for pay-per-use access.",
         body: [
           "The concept was a decentralized micro-subscription platform where users could unlock only the content they wanted, with payments starting as low as $0.05.",
@@ -433,7 +539,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "03 / Build",
+        label: "Build",
         heading: "A team project became a solo grind by day two.",
         body: [
           "What started as a team project turned into a solo build after both teammates disappeared. I was non-technical, building under pressure, trying to vibe-code my way through Stellar, passkeys, wallet creation, and the submission requirements.",
@@ -441,7 +547,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "04 / Tradeoff",
+        label: "Tradeoff",
         heading: "The product was alive, but still buggy.",
         body: [
           "The submission worked partially. It was still buggy, but it existed. Near the end, the priority shifted from fixing every issue to finishing the presentation, documentation, technical showcase, and submission materials.",
@@ -449,7 +555,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "05 / Result",
+        label: "Result",
         heading: "Submitted at Consensus 2025.",
         body: [
           "Crona was submitted at the Consensus 2025 Hackathon in Toronto as a working technical showcase with Stellar wallet infrastructure, passkeys, and micro-payment flows in progress.",
@@ -457,7 +563,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: "06 / Lesson",
+        label: "Lesson",
         heading: "Never give up when the work gets hard.",
         body: [
           "The biggest lesson was not a framework or API. It was that showing up when the project gets uncomfortable is part of the work.",
@@ -470,6 +576,11 @@ export const caseStudies: CaseStudy[] = [
 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((c) => c.slug === slug);
+}
+
+export function getAdjacentCaseStudy(slug: string) {
+  const i = caseStudies.findIndex((c) => c.slug === slug);
+  return caseStudies[(i + 1) % caseStudies.length];
 }
 
 /* ------------------------------------------------------------------ */
@@ -578,32 +689,94 @@ export function getAdjacentNotes(slug: string) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Operating Principles (About)                                        */
+/* Operating Principles                                                */
 /* ------------------------------------------------------------------ */
-export const principles = [
+export type Principle = {
+  n: string;
+  title: string;
+  body: string;
+  /** Italic pull line revealed on hover/focus. */
+  quote: string;
+};
+
+export const principles: Principle[] = [
   {
     n: "01",
-    title: "Build from painful problems.",
+    title: "Build from painful problems",
     body: "Good products start where something is already broken, boring, or expensive to do by hand.",
+    quote: "Pain is the clearest market signal there is.",
   },
   {
     n: "02",
-    title: "Ship before it feels perfect.",
+    title: "Ship before it feels perfect",
     body: "The first version exists to expose whether the problem is real, not to impress anyone.",
+    quote: "An MVP is not a smaller product. It is a sharper question.",
   },
   {
     n: "03",
-    title: "Learn from the market.",
+    title: "Learn from the market",
     body: "Nobody cares about an idea until it solves a real problem for a real person. The market decides.",
+    quote: "Everything added after talking to a customer is a decision.",
   },
   {
     n: "04",
-    title: "Use AI as leverage, not a crutch.",
+    title: "Use AI as leverage, not a crutch",
     body: "AI compresses execution. It does not replace judgment, taste, or distribution.",
+    quote: "Leverage multiplies direction. It does not supply it.",
   },
   {
     n: "05",
-    title: "Stay close to execution.",
+    title: "Stay close to execution",
     body: "The best founders are operators. Direction matters more than motion, but motion is non-negotiable.",
+    quote: "The clearest proof is the work.",
   },
+];
+
+/* ------------------------------------------------------------------ */
+/* About narrative                                                     */
+/* ------------------------------------------------------------------ */
+export const aboutNarrative = [
+  {
+    label: "Origin",
+    heading: "I started with business, not theory.",
+    body: [
+      "My path has not been linear. I started with business experiments early: e-commerce, copywriting, agency work, and different startup ideas. Some made money. Some failed. Each one helped me understand another part of the founder skill stack.",
+      "Sales taught me that nobody cares about an idea unless it solves a real problem. Failed projects taught me that execution matters more than motivation.",
+    ],
+  },
+  {
+    label: "Building",
+    heading: "Now I build for practical leverage.",
+    body: [
+      "I build products because I care about practical leverage: problems where software can remove friction, replace manual work, and help people operate with more clarity.",
+      "Hackathons taught me how fast a product can move when the deadline is real. AI taught me that a solo founder can build faster than ever, but only with clear thinking, correct prioritization, and closeness to the market.",
+    ],
+  },
+  {
+    label: "Direction",
+    heading: "The goal is to be an operator, not an idea person.",
+    body: [
+      "Today my focus is simple: build useful products, validate them with real users, and keep improving my ability to turn problems into companies.",
+      "Good products start with painful problems. Speed matters, but direction matters more. Distribution is not optional. And the best founders are not just idea people; they are operators.",
+    ],
+  },
+];
+
+export const aboutFocus = [
+  "Practical SaaS products",
+  "AI-assisted development",
+  "Startup validation",
+  "Business strategy",
+  "Product positioning",
+  "Automation",
+  "Overlooked industries",
+  "Founder-led sales",
+  "Rapid prototyping",
+  "Adaptive systems",
+  "Machine learning",
+  "Consumer health",
+  "Biometrics",
+  "Data science",
+  "Data analysis",
+  "Data visualization",
 ];

@@ -1,9 +1,9 @@
 export const site = {
   name: "Riyad Scally",
-  role: "Founder & AI-assisted full-stack builder",
-  title: "Riyad Scally | Founder, Builder, Babson Student",
+  role: "Founder / Builder / Babson College",
+  title: "Riyad Scally — Founder, Builder, Babson College",
   description:
-    "Riyad Scally is a Babson College student, founder of IronStamp, and AI-assisted full-stack builder focused on SaaS, business strategy, startup execution, and practical software products.",
+    "Riyad Scally is a founder and AI-assisted builder focused on practical SaaS products, startup validation, product strategy, and execution.",
   url: "https://riyadscally.com",
 };
 
@@ -14,11 +14,11 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "Work", href: "/work" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Notes", href: "/notes" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Work", href: "/work", index: "01" },
+  { label: "Memos", href: "/case-studies", index: "02" },
+  { label: "Notes", href: "/notes", index: "03" },
+  { label: "Profile", href: "/about", index: "04" },
+  { label: "Contact", href: "/contact", index: "05" },
 ];
 
 export type SocialId = "linkedin" | "github" | "email";

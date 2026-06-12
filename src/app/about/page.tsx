@@ -1,221 +1,178 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
-import { Portrait } from "@/components/Portrait";
-import { ProjectVisual } from "@/components/ProjectVisual";
-import { ButtonLink, Label } from "@/components/ui";
-import { principles } from "@/lib/content";
+import { Hairline } from "@/components/Hairline";
+import { SectionMarker, ButtonLink } from "@/components/ui";
+import { PrinciplesList } from "@/components/PrinciplesList";
+import { AssetFrame } from "@/components/AssetFrame";
+import { ContactCTA } from "@/components/ContactCTA";
+import { aboutNarrative, aboutFocus } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Profile",
   description:
     "Riyad Scally — entrepreneur and builder focused on AI, SaaS, and consumer health technology. Babson College student, 2x hackathon winner, building adaptive nutrition systems.",
 };
 
-const focus = [
-  "Practical SaaS products",
-  "AI-assisted development",
-  "Startup validation",
-  "Business strategy",
-  "Product positioning",
-  "Automation",
-  "Overlooked industries",
-  "Founder-led sales",
-  "Rapid prototyping",
-  "Adaptive systems",
-  "Systems of work",
-  "Machine learning",
-  "Consumer health",
-  "Biometrics",
-  "Data science",
-  "Data analysis",
-  "Data visualization",
-];
-
-const narrative = [
-  {
-    label: "Origin",
-    heading: "I started with business, not theory.",
-    body: [
-      "My path has not been linear. I started with business experiments early: e-commerce, copywriting, agency work, and different startup ideas. Some made money. Some failed. Each one helped me understand another part of the founder skill stack.",
-      "Sales taught me that nobody cares about an idea unless it solves a real problem. Failed projects taught me that execution matters more than motivation.",
-    ],
-  },
-  {
-    label: "Building",
-    heading: "Now I build for practical leverage.",
-    body: [
-      "I build products because I care about practical leverage: problems where software can remove friction, replace manual work, and help people operate with more clarity.",
-      "Hackathons taught me how fast a product can move when the deadline is real. AI taught me that a solo founder can build faster than ever, but only with clear thinking, correct prioritization, and closeness to the market.",
-    ],
-  },
-  {
-    label: "Direction",
-    heading: "The goal is to be an operator, not an idea person.",
-    body: [
-      "Today my focus is simple: build useful products, validate them with real users, and keep improving my ability to turn problems into companies.",
-      "Good products start with painful problems. Speed matters, but direction matters more. Distribution is not optional. And the best founders are not just idea people; they are operators.",
-    ],
-  },
-];
-
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <header className="shell pb-16 pt-36 md:pb-24 md:pt-48">
-        <div className="grid items-end gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-7">
+      {/* Split editorial portrait header */}
+      <header className="shell grid items-end gap-12 pb-16 pt-32 md:grid-cols-12 md:gap-10 md:pb-24 md:pt-44">
+        <div className="md:col-span-7">
+          <Reveal>
+            <SectionMarker label="Profile" index="001" />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <h1 className="mt-8 font-script italic leading-[1.02] tracking-[-0.02em] text-ivory">
+              <span className="block text-[clamp(2.8rem,7vw,5.8rem)]">I build practical software</span>
+              <span className="block text-[clamp(2.8rem,7vw,5.8rem)]">
+                and learn through <em className="text-gold">execution</em>.
+              </span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.32}>
+            <p className="mt-6 max-w-[54ch] font-display text-[clamp(1.25rem,2.2vw,1.7rem)] leading-[1.3] tracking-[-0.01em] text-ivory-muted">
+              Entrepreneur and builder focused on AI, SaaS, and consumer
+              health. Babson student building adaptive nutrition systems. 2x
+              hackathon winner and operator in Boston&rsquo;s startup
+              ecosystem.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal delay={0.2} className="md:col-span-4 md:col-start-9">
+          <AssetFrame
+            src="/Rs.png"
+            alt="Portrait of Riyad Scally"
+            width={800}
+            height={800}
+            sizes="(max-width: 768px) 100vw, 30vw"
+            priority
+            caption="Riyad Scally / Founder — Boston"
+          />
+        </Reveal>
+      </header>
+
+      {/* Biography fragments */}
+      <section className="shell pb-24 md:pb-32" aria-label="Biography">
+        <Hairline strong />
+        {aboutNarrative.map((n, i) => (
+          <Reveal key={n.label} delay={Math.min(i * 0.05, 0.15)}>
+            <div className="grid gap-x-10 gap-y-5 border-b border-line py-12 md:grid-cols-12 md:py-16">
+              <div className="md:col-span-3">
+                <span
+                  aria-hidden
+                  className="block font-display text-[clamp(2.6rem,5vw,4rem)] leading-none tracking-[-0.03em] text-ivory-faint/55"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="label-micro mt-3 text-gold">{n.label}</p>
+              </div>
+              <div className="md:col-span-5">
+                <h2 className="max-w-[18ch] font-display text-[clamp(1.7rem,3vw,2.5rem)] italic leading-[1.08] tracking-[-0.02em] text-ivory">
+                  {n.heading}
+                </h2>
+              </div>
+              <div className="space-y-5 md:col-span-4">
+                {n.body.map((p, j) => (
+                  <p key={j} className="text-[15px] leading-[1.68] text-ivory-muted">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* Proof plates */}
+      <section className="border-y border-line bg-ink-soft" aria-label="Proof">
+        <div className="shell py-24 md:py-32">
+          <Reveal>
+            <SectionMarker label="Proof" index="002" className="mb-12" />
+          </Reveal>
+          <div className="grid gap-10 md:grid-cols-2">
             <Reveal>
-              <Label bronze>About</Label>
-              <h1 className="mt-5 font-serif text-[clamp(2.5rem,6vw,5rem)] font-normal leading-[1.08] tracking-[-0.035em] text-obsidian">
-                I build practical software and learn through execution.
-              </h1>
+              <AssetFrame
+                src="/image.png"
+                alt="IronStamp compliance dashboard showing certification alerts"
+                width={2880}
+                height={1366}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                caption="IronStamp Dashboard / Active MVP"
+              />
             </Reveal>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <Reveal delay={0.12}>
-              <Portrait
-                src="/Rs.png"
-                alt="Riyad Scally"
-                caption="Riyad Scally / Founder, Building adaptive nutrition systems"
+            <Reveal delay={0.1}>
+              <AssetFrame
+                src="/EasyAharvard.jpeg"
+                alt="Riyad Scally at the Harvard x EasyA hackathon beside the EasyA and Polkadot banner"
+                width={1600}
+                height={1200}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                caption="Harvard x EasyA / 1st Place, No-Code Track"
               />
             </Reveal>
           </div>
         </div>
-      </header>
-
-      {/* Lede */}
-      <section className="shell pb-8 md:pb-12">
-        <Reveal>
-          <p className="max-w-[760px] text-[clamp(1.25rem,2.4vw,1.7rem)] font-serif leading-[1.3] tracking-[-0.01em] text-obsidian">
-            Entrepreneur and builder focused on AI, SaaS, and consumer health.
-            Babson student building adaptive nutrition systems. 2x hackathon
-            winner and operator in Boston&rsquo;s startup ecosystem.
-          </p>
-        </Reveal>
       </section>
 
-      {/* Narrative */}
-      <section className="shell py-12 md:py-20">
-        <div className="space-y-16 md:space-y-24">
-          {narrative.map((n) => (
-            <Reveal key={n.label}>
-              <div className="grid gap-8 border-t border-hairline pt-10 md:grid-cols-12 md:gap-12 md:pt-12">
-                <div className="md:col-span-4">
-                  <Label bronze>{n.label}</Label>
-                  <h2 className="mt-4 max-w-[14ch] font-serif text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-obsidian">
-                    {n.heading}
-                  </h2>
-                </div>
-                <div className="md:col-span-7 md:col-start-6">
-                  <div className="space-y-5 text-[17px] leading-[1.75] text-charcoal">
-                    {n.body.map((p, j) => (
-                      <p key={j}>{p}</p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Proof images */}
-      <section className="shell py-12 md:py-20">
+      {/* Operating principles */}
+      <section className="shell py-24 md:py-36" aria-labelledby="principles">
         <Reveal>
-          <Label bronze>Proof</Label>
-        </Reveal>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
-          <Reveal>
-            <figure>
-              <ProjectVisual visual="ironstamp" className="block w-full" />
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/60">
-                IronStamp Dashboard / Active MVP
-              </figcaption>
-            </figure>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <figure>
-              <ProjectVisual visual="atlas" className="block w-full" />
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/60">
-                Harvard x EasyA / 1st Place No-Code Track
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Operating Principles */}
-      <section className="shell py-16 md:py-28">
-        <Reveal>
-          <Label bronze>Operating Principles</Label>
-          <h2 className="mt-5 max-w-[16ch] font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.02em] text-obsidian">
-            How I decide what to build and how to build it.
+          <SectionMarker label="Operating Principles" index="003" />
+          <h2
+            id="principles"
+            className="mt-6 max-w-[24ch] pb-12 font-display text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.04] tracking-[-0.025em] text-ivory md:pb-16"
+          >
+            How I decide what to build, and how to build it.
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-[4px] border border-hairline bg-hairline md:mt-16 md:grid-cols-2">
-          {principles.map((p, i) => (
-            <div
-              key={p.n}
-              className={`bg-paper p-7 md:p-10 ${
-                i === principles.length - 1 && principles.length % 2 !== 0
-                  ? "md:col-span-2"
-                  : ""
-              }`}
-            >
-              <span className="font-mono text-[12px] tracking-widest text-bronze">
-                {p.n}
-              </span>
-              <h3 className="mt-4 font-serif text-[clamp(1.4rem,2.2vw,1.85rem)] leading-[1.12] tracking-[-0.01em] text-obsidian">
-                {p.title}
-              </h3>
-              <p className="mt-3 max-w-[42ch] text-[15px] leading-[1.65] text-charcoal">
-                {p.body}
-              </p>
-            </div>
-          ))}
-        </div>
+        <PrinciplesList />
       </section>
 
-      {/* Focus */}
-      <section className="shell border-t border-hairline py-16 md:py-24">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Reveal>
-              <Label bronze>What I&rsquo;m Focused On</Label>
-            </Reveal>
-          </div>
-          <div className="md:col-span-8">
-            <Reveal delay={0.08}>
-              <div className="flex flex-wrap gap-x-8 gap-y-4">
-                {focus.map((f) => (
-                  <span
-                    key={f}
-                    className="font-serif text-[clamp(1.15rem,2vw,1.6rem)] leading-tight tracking-[-0.01em] text-obsidian"
-                  >
+      {/* Focus ledger */}
+      <section className="shell pb-24 md:pb-36" aria-labelledby="focus">
+        <Hairline strong />
+        <div className="grid gap-10 pt-12 md:grid-cols-12 md:pt-16">
+          <Reveal className="md:col-span-3">
+            <SectionMarker label="Focus" index="004" />
+            <h2 id="focus" className="sr-only">
+              What I&rsquo;m focused on
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="md:col-span-9">
+            <p className="font-display text-[clamp(1.3rem,2.6vw,2.1rem)] leading-[1.5] tracking-[-0.01em] text-ivory-muted">
+              {aboutFocus.map((f, i) => (
+                <span key={f}>
+                  <span className="transition-colors duration-400 hover:text-gold">
                     {f}
-                    <span className="ml-8 text-bronze/50">/</span>
                   </span>
-                ))}
-              </div>
-            </Reveal>
-          </div>
+                  {i < aboutFocus.length - 1 ? (
+                    <span aria-hidden className="mx-4 text-gold/45">
+                      /
+                    </span>
+                  ) : null}
+                </span>
+              ))}
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="border-t border-hairline">
-        <div className="shell py-24 md:py-36">
-          <Reveal>
-            <h2 className="max-w-[16ch] font-serif text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] tracking-[-0.03em] text-obsidian">
-              The clearest proof is the work.
-            </h2>
-            <div className="mt-9 flex flex-wrap items-center gap-6">
-              <ButtonLink href="/work">View Selected Work</ButtonLink>
-            </div>
-          </Reveal>
-        </div>
+      <section className="shell pb-28 md:pb-40">
+        <Reveal>
+          <Hairline strong className="mb-14" />
+          <p className="max-w-[18ch] font-display text-[clamp(2rem,5vw,4rem)] leading-[1.02] tracking-[-0.03em] text-ivory">
+            The clearest proof is <em className="text-gold">the work</em>.
+          </p>
+          <div className="mt-10">
+            <ButtonLink href="/work">View Selected Work</ButtonLink>
+          </div>
+        </Reveal>
       </section>
+
+      <ContactCTA index="005" />
     </>
   );
 }

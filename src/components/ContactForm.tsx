@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { EASE } from "@/lib/motion";
 
 type Status = "idle" | "submitting" | "done";
 type Errors = { name?: string; email?: string; message?: string };
 
 const fieldClass =
-  "w-full border-b border-hairline bg-transparent py-3 font-sans text-[16px] text-obsidian outline-none transition-colors duration-300 placeholder:text-charcoal/40 focus:border-bronze";
+  "w-full border-b border-line bg-transparent py-3.5 font-sans text-[16px] text-ivory outline-none transition-colors duration-500 placeholder:text-ivory-faint focus:border-gold";
 
 export function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
@@ -53,10 +52,11 @@ export function ContactForm() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="rounded-[4px] border border-hairline bg-paper p-8 md:p-10"
+            role="status"
+            className="border border-line bg-ink-soft p-8 md:p-10"
           >
-            <span className="label-mono text-bronze">Received</span>
-            <p className="mt-4 font-serif text-[clamp(1.4rem,2.6vw,2rem)] leading-[1.2] tracking-[-0.01em] text-obsidian">
+            <span className="label-micro text-gold">Received</span>
+            <p className="mt-5 max-w-[26ch] font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15] tracking-[-0.015em] text-ivory">
               Message received. I&rsquo;ll respond if there is a clear fit.
             </p>
             <button
@@ -65,7 +65,7 @@ export function ContactForm() {
                 setValues({ name: "", email: "", message: "" });
                 setStatus("idle");
               }}
-              className="link-underline mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-charcoal hover:text-obsidian"
+              className="link-underline label-micro mt-8 inline-block min-h-[28px] text-ivory-muted transition-colors duration-400 hover:text-ivory"
             >
               Send another
             </button>
@@ -79,18 +79,16 @@ export function ContactForm() {
             transition={{ duration: 0.4, ease: EASE }}
             onSubmit={onSubmit}
             noValidate
-            className="space-y-8"
+            className="space-y-9"
           >
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="name"
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/70"
-              >
+            <div className="flex flex-col gap-2.5">
+              <label htmlFor="name" className="label-micro text-ivory-muted">
                 Name
               </label>
               <input
                 id="name"
                 type="text"
+                autoComplete="name"
                 value={values.name}
                 onChange={(e) => update("name", e.target.value)}
                 placeholder="Your name"
@@ -98,22 +96,18 @@ export function ContactForm() {
                 aria-invalid={!!errors.name}
               />
               {errors.name ? (
-                <span className="font-mono text-[11px] tracking-wide text-[#7a3b34]">
-                  {errors.name}
-                </span>
+                <span className="label-micro text-gold">{errors.name}</span>
               ) : null}
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="email"
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/70"
-              >
+            <div className="flex flex-col gap-2.5">
+              <label htmlFor="email" className="label-micro text-ivory-muted">
                 Email
               </label>
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
                 value={values.email}
                 onChange={(e) => update("email", e.target.value)}
                 placeholder="you@company.com"
@@ -121,17 +115,12 @@ export function ContactForm() {
                 aria-invalid={!!errors.email}
               />
               {errors.email ? (
-                <span className="font-mono text-[11px] tracking-wide text-[#7a3b34]">
-                  {errors.email}
-                </span>
+                <span className="label-micro text-gold">{errors.email}</span>
               ) : null}
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="message"
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-charcoal/70"
-              >
+            <div className="flex flex-col gap-2.5">
+              <label htmlFor="message" className="label-micro text-ivory-muted">
                 Message
               </label>
               <textarea
@@ -144,19 +133,20 @@ export function ContactForm() {
                 aria-invalid={!!errors.message}
               />
               {errors.message ? (
-                <span className="font-mono text-[11px] tracking-wide text-[#7a3b34]">
-                  {errors.message}
-                </span>
+                <span className="label-micro text-gold">{errors.message}</span>
               ) : null}
             </div>
 
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group inline-flex items-center gap-3 rounded-[2px] bg-graphite px-6 py-3.5 text-[13px] font-medium tracking-[0.02em] text-ivory transition-all duration-300 ease-luxe will-change-transform hover:-translate-y-0.5 hover:bg-bronze hover:text-obsidian active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-graphite dark:text-bronze dark:hover:bg-bronze dark:hover:text-graphite"
+              className="group inline-flex min-h-[44px] items-center gap-3 border border-line-strong bg-ivory px-7 py-3.5 label-micro !text-ink transition-colors duration-500 hover:border-gold hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "submitting" ? "Sending…" : "Send Message"}
-              <span className="inline-block transition-transform duration-300 ease-luxe group-hover:translate-x-1">
+              <span
+                aria-hidden
+                className="inline-block transition-transform duration-500 ease-editorial group-hover:translate-x-1"
+              >
                 →
               </span>
             </button>

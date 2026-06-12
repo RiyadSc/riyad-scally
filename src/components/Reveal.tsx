@@ -1,80 +1,38 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE } from "@/lib/motion";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-type RevealProps = {
-  children: ReactNode;
+type Props = {
+  children: React.ReactNode;
   delay?: number;
+  duration?: number;
   y?: number;
   className?: string;
   once?: boolean;
 };
 
+/** Viewport-triggered fade/rise. Falls back to opacity-only under reduced motion. */
 export function Reveal({
   children,
   delay = 0,
-  y = 20,
+  duration = 0.9,
+  y = 26,
   className,
   once = true,
-}: RevealProps) {
+}: Props) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0, y: reduced ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-10% 0px -10% 0px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-type StaggerProps = {
-  children: ReactNode;
-  className?: string;
-  gap?: number;
-};
-
-export function Stagger({ children, className, gap = 0.08 }: StaggerProps) {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: gap } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
-  y = 18,
-}: {
-  children: ReactNode;
-  className?: string;
-  y?: number;
-}) {
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: EASE },
-        },
+      viewport={{ once, margin: "-10% 0px" }}
+      transition={{
+        duration: reduced ? 0.3 : duration,
+        delay,
+        ease: EASE,
       }}
     >
       {children}

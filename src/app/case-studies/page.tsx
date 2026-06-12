@@ -1,75 +1,87 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
+import { Hairline } from "@/components/Hairline";
+import { SectionMarker } from "@/components/ui";
+import { ContactCTA } from "@/components/ContactCTA";
 import { caseStudies } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Case Studies",
+  title: "Founder Memos",
   description:
     "Detailed breakdowns of selected projects: the problem, insight, build process, result, and lessons learned.",
 };
 
-function metaValue(
-  meta: { label: string; value: string }[],
-  label: string
-) {
-  return meta.find((m) => m.label === label)?.value ?? "";
-}
-
 export default function CaseStudiesPage() {
   return (
     <>
-      <PageHeader
-        label="Case Studies"
-        title="Founder memos on selected work."
-        subtitle="Detailed breakdowns of selected projects: the problem, insight, build process, result, and lessons learned."
-      />
+      <header className="shell pb-16 pt-32 md:pb-24 md:pt-44">
+        <Reveal>
+          <SectionMarker label="Memoranda" index="001" />
+        </Reveal>
+        <Reveal delay={0.12}>
+          <h1 className="mt-8 font-script italic leading-[1.02] tracking-[-0.02em] text-ivory">
+            <span className="block text-[clamp(3rem,9vw,7.5rem)]">Founder memos</span>
+            <span className="block text-[clamp(3rem,9vw,7.5rem)]">
+              on <em className="text-gold">selected work</em>.
+            </span>
+          </h1>
+        </Reveal>
+        <Reveal delay={0.3}>
+          <p className="mt-6 max-w-[56ch] text-[15px] leading-[1.62] text-ivory-muted md:text-[1rem]">
+            Detailed breakdowns of selected projects: the problem, insight,
+            build process, result, and lessons learned.
+          </p>
+        </Reveal>
+      </header>
 
-      <section className="shell pb-28 md:pb-40">
-        <div className="border-b border-hairline">
-          {caseStudies.map((c) => (
-            <Reveal key={c.slug}>
-              <Link
-                href={`/case-studies/${c.slug}`}
-                className="group block border-t border-hairline py-8 transition-colors duration-300 hover:bg-paper md:py-10"
-              >
-                <div className="grid items-baseline gap-4 md:grid-cols-[auto_1fr_auto] md:gap-10">
-                  <span className="font-mono text-[13px] tracking-[0.1em] text-charcoal/50">
-                    {c.index}
-                  </span>
+      <section className="shell pb-28 md:pb-40" aria-label="Memo entries">
+        <Hairline strong />
+        {caseStudies.map((c, i) => (
+          <Reveal key={c.slug} delay={Math.min(i * 0.05, 0.2)} y={22}>
+            <Link
+              href={`/case-studies/${c.slug}`}
+              className="group grid gap-x-10 gap-y-4 border-b border-line py-12 md:grid-cols-12 md:items-start md:py-14"
+            >
+              <div className="flex items-baseline gap-5 md:col-span-2 md:block">
+                <span className="label-micro text-ivory-faint">
+                  Memo / {c.index}
+                </span>
+                <span className="label-micro text-gold md:mt-3 md:block">
+                  {c.project}
+                </span>
+              </div>
 
-                  <div>
-                    <h2 className="font-serif text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.02em] text-obsidian transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2">
-                      {c.project}
-                    </h2>
-                    <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.55] text-charcoal">
-                      {c.subtitle}
-                    </p>
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal/70">
-                        {metaValue(c.meta, "Category")}
-                      </span>
-                      <span className="h-1 w-1 rounded-full bg-hairline" />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-bronze">
-                        {metaValue(c.meta, "Status") ||
-                          metaValue(c.meta, "Result")}
-                      </span>
-                    </div>
-                  </div>
+              <div className="md:col-span-8">
+                <h2 className="max-w-[24ch] font-display text-[clamp(1.9rem,4vw,3.2rem)] italic leading-[1.04] tracking-[-0.02em] text-ivory transition-all duration-500 ease-editorial group-hover:translate-x-2 group-hover:text-gold">
+                  {c.title}
+                </h2>
+                <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.6] text-ivory-muted">
+                  {c.subtitle}
+                </p>
+                <p className="label-micro mt-6 text-ivory-faint">
+                  {c.meta
+                    .slice(1)
+                    .map((m) => m.value)
+                    .join(" / ")}
+                </p>
+              </div>
 
-                  <span className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-obsidian">
-                    Read
-                    <span className="text-bronze transition-transform duration-300 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+              <span className="label-micro flex items-center gap-2 text-ivory-faint transition-colors duration-500 group-hover:text-gold md:col-span-2 md:justify-end">
+                Read the memo
+                <span
+                  aria-hidden
+                  className="inline-block transition-transform duration-500 ease-editorial group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </span>
+            </Link>
+          </Reveal>
+        ))}
       </section>
+
+      <ContactCTA index="002" />
     </>
   );
 }
